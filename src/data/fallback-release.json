@@ -1,0 +1,187 @@
+{
+  "releases": [
+    {
+      "version": "1.0.8",
+      "tag": "v1.0.8",
+      "title": "ITube v1.0.8",
+      "publishedAt": null,
+      "apkUrl": "https://github.com/ilhamsptr1/ITube/releases/download/v1.0.8/ITube.apk",
+      "sizeBytes": 18461619,
+      "sizeLabel": "17.6 MB",
+      "sha256": "f09dbb61ff20cf96aaf61c9eb5f46db4c7918aa766fd3d724aeac08bed05b21e",
+      "htmlUrl": "https://github.com/ilhamsptr1/ITube/releases/tag/v1.0.8",
+      "sections": [
+        {
+          "heading": "New",
+          "items": [
+            "Direct channel opening from Settings > Notifications: tapping any channel in the notification bell list now opens its channel page right away.",
+            "Full searchable Subscribed Channels sheet in the Subscriptions tab (\"All channels\"): paginates through all followed channels, lets you filter by channel name even for old channels with no recent uploads, and replaces \"See all\" with a clear \"Open channel\" button when a channel is selected.",
+            "Channels search filter in Search plus followed-channel matching: filter results strictly by Channels with infinite scroll, view channel @handles alongside subscriber counts, and find followed or inactive old channels at the top of search results (plus support for searching directly by @handle or channel URL)."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.0.7",
+      "tag": "v1.0.7",
+      "title": "ITube v1.0.7",
+      "publishedAt": null,
+      "apkUrl": "https://github.com/ilhamsptr1/ITube/releases/download/v1.0.7/ITube.apk",
+      "sizeBytes": null,
+      "sizeLabel": null,
+      "sha256": null,
+      "htmlUrl": "https://github.com/ilhamsptr1/ITube/releases/tag/v1.0.7",
+      "sections": [
+        {
+          "heading": "Fixed",
+          "items": [
+            "Fixed video playback stalling on YouTube bot-check spinner on dual-stack Wi-Fi and mobile ISP networks by prioritizing IPv4 DNS resolution across InnerTube extraction and ExoPlayer streaming.",
+            "Upgraded NewPipeExtractor from v0.26.5 to v0.27.1 (updated VISIONOS 1.04 client, faster extraction without deprecated Android reel requests).",
+            "Added multi-client stream recovery in PlayerFallback (IOS_PRODUCER and signed-in WEB_SAFARI HLS fallback).",
+            "Shortened bot-check retry wait from 31 seconds to 5 seconds and improved thumbnail spinner pill and portrait scrubber bounds."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.0.6",
+      "tag": "v1.0.6",
+      "title": "ITube v1.0.6",
+      "publishedAt": null,
+      "apkUrl": "https://github.com/ilhamsptr1/ITube/releases/download/v1.0.6/ITube.apk",
+      "sizeBytes": null,
+      "sizeLabel": null,
+      "sha256": null,
+      "htmlUrl": "https://github.com/ilhamsptr1/ITube/releases/tag/v1.0.6",
+      "sections": [
+        {
+          "heading": "Fixed",
+          "items": [
+            "Reliable startup update detection even when Android keeps the app warm in memory.",
+            "Automatic rate-limit-free GitHub web redirect fallback when api.github.com returns HTTP 403 on shared mobile carrier networks.",
+            "Re-shows the startup update popup cleanly when returning to the app after 5 minutes away if an update is still pending."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.0.5",
+      "tag": "v1.0.5",
+      "title": "ITube v1.0.5",
+      "publishedAt": null,
+      "apkUrl": "https://github.com/ilhamsptr1/ITube/releases/download/v1.0.5/ITube.apk",
+      "sizeBytes": null,
+      "sizeLabel": null,
+      "sha256": null,
+      "htmlUrl": "https://github.com/ilhamsptr1/ITube/releases/tag/v1.0.5",
+      "sections": [
+        {
+          "heading": "New",
+          "items": [
+            "Fullscreen storyboard frame preview while scrubbing along the timeline.",
+            "Netflix-style 5-second Up Next autoplay countdown card with Play and Cancel actions.",
+            "Chapters sheet and fullscreen Chapters picker directly accessible in the on-video player.",
+            "Previous video navigation button using an in-memory watch history stack."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.0.4",
+      "tag": "v1.0.4",
+      "title": "ITube v1.0.4",
+      "publishedAt": null,
+      "apkUrl": "https://github.com/ilhamsptr1/ITube/releases/download/v1.0.4/ITube.apk",
+      "sizeBytes": null,
+      "sizeLabel": null,
+      "sha256": null,
+      "htmlUrl": "https://github.com/ilhamsptr1/ITube/releases/tag/v1.0.4",
+      "sections": [
+        {
+          "heading": "New",
+          "items": [
+            "Instant automatic update popup on app launch with What's New notes, Update now button, and Later dismiss button.",
+            "Immediate GitHub release check on every fresh app open plus 15-minute background refresh."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.0.3",
+      "tag": "v1.0.3",
+      "title": "ITube v1.0.3",
+      "publishedAt": null,
+      "apkUrl": "https://github.com/ilhamsptr1/ITube/releases/download/v1.0.3/ITube.apk",
+      "sizeBytes": null,
+      "sizeLabel": null,
+      "sha256": null,
+      "htmlUrl": "https://github.com/ilhamsptr1/ITube/releases/tag/v1.0.3",
+      "sections": [
+        {
+          "heading": "New",
+          "items": [
+            "Fullscreen and Portrait video player transport parity with Brightness slider, Speed picker, Quality picker, and combined Audio & Subtitles pickers.",
+            "Updated DetailsPage layout with Play/Pause and Download actions, expandable synopsis, and More Like This episode rows."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.0.2",
+      "tag": "v1.0.2",
+      "title": "ITube v1.0.2",
+      "publishedAt": null,
+      "apkUrl": "https://github.com/ilhamsptr1/ITube/releases/download/v1.0.2/ITube.apk",
+      "sizeBytes": null,
+      "sizeLabel": null,
+      "sha256": null,
+      "htmlUrl": "https://github.com/ilhamsptr1/ITube/releases/tag/v1.0.2",
+      "sections": [
+        {
+          "heading": "New",
+          "items": [
+            "Obsidian black (#000000), matte charcoal (#141414), and crimson red (#E50914) visual redesign across Home, Subscriptions, Library, Search, Player, and Settings."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.0.1",
+      "tag": "v1.0.1",
+      "title": "ITube v1.0.1",
+      "publishedAt": null,
+      "apkUrl": "https://github.com/ilhamsptr1/ITube/releases/download/v1.0.1/ITube.apk",
+      "sizeBytes": null,
+      "sizeLabel": null,
+      "sha256": null,
+      "htmlUrl": "https://github.com/ilhamsptr1/ITube/releases/tag/v1.0.1",
+      "sections": [
+        {
+          "heading": "New",
+          "items": [
+            "Full 8-tab Channel view, Live Chat replay, Multi-Language Audio Track selector, High Bitrate mode, and faster in-app OTA updater."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "tag": "v1.0.0",
+      "title": "ITube v1.0.0",
+      "publishedAt": null,
+      "apkUrl": "https://github.com/ilhamsptr1/ITube/releases/download/v1.0.0/ITube.apk",
+      "sizeBytes": null,
+      "sizeLabel": null,
+      "sha256": null,
+      "htmlUrl": "https://github.com/ilhamsptr1/ITube/releases/tag/v1.0.0",
+      "sections": [
+        {
+          "heading": "New",
+          "items": [
+            "Initial release of ITube."
+          ]
+        }
+      ]
+    }
+  ]
+}

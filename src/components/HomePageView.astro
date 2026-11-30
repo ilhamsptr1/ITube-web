@@ -1,0 +1,112 @@
+---
+const B = import.meta.env.BASE_URL.replace(/\/$/, '');
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroDownload from './HeroDownload.astro';
+import FeatureGrid from './FeatureGrid.astro';
+import InstallGuide from './InstallGuide.astro';
+import FaqSection from './FaqSection.astro';
+import { translations, type Locale } from '../i18n/translations';
+import { formatReleaseDate, getReleasesBundle } from '../lib/github-releases';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = translations[locale];
+const bundle = await getReleasesBundle();
+const recentReleases = bundle.releases.slice(0, 3);
+const canonicalPath = locale === 'id' ? `${B}/` : `${B}/en/`;
+const changelogPath = locale === 'id' ? `${B}/changelog/` : `${B}/en/changelog/`;
+const featureAnchor = 'fitur';
+const installAnchor = 'pasang';
+const faqAnchor = 'faq';
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.meta.homeTitle}
+  description={copy.meta.homeDescription}
+  canonicalPath={canonicalPath}
+  pageType="home"
+>
+  <HeroDownload
+    locale={locale}
+    latestRelease={bundle.latest}
+    releasesSource={bundle.source}
+  />
+
+  <section class="border-t border-[#1F1F1F] bg-[#080808] py-12 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div class="max-w-2xl space-y-2">
+          <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+            {copy.latestNotes.heading}
+          </h2>
+          <p class="text-sm text-[#B3B3B3] sm:text-base">{copy.latestNotes.subheading}</p>
+        </div>
+        <a href={changelogPath} class="btn-secondary shrink-0 self-start sm:self-auto">
+          {copy.latestNotes.viewAll}
+        </a>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
+        {
+          recentReleases.map((rel, index) => {
+            const firstItems = rel.sections.flatMap((sec) => sec.items).slice(0, 3);
+            const relDate = formatReleaseDate(rel.publishedAt, locale);
+            return (
+              <article class="surface-card flex flex-col justify-between rounded-xl p-5 sm:p-6">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-mono text-base font-bold text-white">{rel.tag}</span>
+                    {index === 0 ? (
+                      <span class="rounded border border-[#6E1419] bg-[#261012] px-2.5 py-0.5 text-xs font-bold text-[#FF8A90]">
+                        {copy.changelogPage.latestBadge}
+                      </span>
+                    ) : (
+                      relDate && <span class="text-xs text-[#9A9A9A]">{relDate}</span>
+                    )}
+                  </div>
+                  {index === 0 && relDate && (
+                    <p class="mt-1 text-xs text-[#9A9A9A]">{relDate}</p>
+                  )}
+                  <ul class="mt-4 space-y-2 text-sm leading-relaxed text-[#B3B3B3]">
+                    {firstItems.map((note) => (
+                      <li class="flex items-start gap-2">
+                        <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E50914]" aria-hidden="true" />
+                        <span>{note}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-[#262626] pt-4 text-xs font-semibold">
+                  <a
+                    href={rel.apkUrl}
+                    download="ITube.apk"
+                    class="tap-target inline-flex items-center text-white underline decoration-[#E50914] underline-offset-4 hover:text-[#FF8A90]"
+                  >
+                    {copy.latestNotes.downloadVersion}
+                  </a>
+                  <a
+                    href={rel.htmlUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="tap-target inline-flex items-center text-[#B3B3B3] hover:text-white"
+                  >
+                    {copy.latestNotes.viewOnGithub}
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <FeatureGrid copy={copy.features} sectionId={featureAnchor} />
+  <InstallGuide copy={copy.install} sha256={bundle.latest.sha256} sectionId={installAnchor} />
+  <FaqSection copy={copy.faq} sectionId={faqAnchor} />
+</BaseLayout>

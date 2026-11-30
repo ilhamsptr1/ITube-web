@@ -1,0 +1,46 @@
+---
+import type { CopyBundle } from '../i18n/translations';
+
+interface Props {
+  copy: CopyBundle['faq'];
+  sectionId: string;
+}
+
+const { copy, sectionId } = Astro.props;
+---
+
+<section id={sectionId} class="border-t border-[#1F1F1F] py-12 sm:py-16 lg:py-20">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6">
+    <div class="space-y-2.5">
+      <p class="text-xs font-bold tracking-wider uppercase text-[#FF6B72]">{copy.eyebrow}</p>
+      <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{copy.heading}</h2>
+      <p class="text-sm text-[#B3B3B3] sm:text-base">{copy.subheading}</p>
+    </div>
+
+    <div class="mt-8 space-y-3">
+      {
+        copy.items.map((item, idx) => (
+          <details
+            class="group surface-card rounded-xl transition-colors open:border-[#737373] open:bg-[#181818]"
+            open={idx === 0}
+          >
+            <summary class="tap-target flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-base font-bold text-white select-none [&::-webkit-details-marker]:hidden">
+              <span>{item.question}</span>
+              <span
+                class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#2E2E2E] bg-[#1C1C1C] text-[#B3B3B3] transition-transform duration-150 group-open:rotate-180 group-open:text-white"
+                aria-hidden="true"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </summary>
+            <div class="border-t border-[#262626] px-5 py-4 text-sm leading-relaxed text-[#B3B3B3]">
+              {item.answer}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

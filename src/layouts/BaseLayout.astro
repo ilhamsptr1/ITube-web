@@ -1,0 +1,285 @@
+---
+const B = import.meta.env.BASE_URL.replace(/\/$/, '');
+import { translations, type Locale } from '../i18n/translations';
+import { REPO_URL } from '../lib/github-releases';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  canonicalPath: string;
+  pageType?: 'home' | 'changelog' | 'notFound';
+}
+
+const { locale, title, description, canonicalPath, pageType = 'home' } = Astro.props;
+const copy = translations[locale];
+const homePrefix = locale === 'id' ? `${B}/` : `${B}/en/`;
+const changelogPath = locale === 'id' ? `${B}/changelog/` : `${B}/en/changelog/`;
+const altLocaleHref =
+  pageType === 'changelog'
+    ? locale === 'id'
+      ? `${B}/en/changelog/`
+      : `${B}/changelog/`
+    : `${B}${copy.otherLocaleHref}`;
+
+const navLinks = [
+  { href: `${homePrefix}#fitur`, label: copy.nav.features, active: false },
+  { href: `${homePrefix}#pasang`, label: copy.nav.install, active: false },
+  { href: changelogPath, label: copy.nav.changelog, active: pageType === 'changelog' },
+  { href: `${homePrefix}#faq`, label: copy.nav.faq, active: false },
+];
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://ilhamsptr1.github.io';
+const canonicalUrl = `${siteBase}${canonicalPath}`;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${B}/favicon.svg`} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="ITube" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-black text-white antialiased selection:bg-[#C40812] selection:text-white">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-[#C40812] focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white"
+    >
+      {copy.nav.skipToContent}
+    </a>
+
+    <header class="sticky top-0 z-40 border-b border-[#2E2E2E] bg-black/92 backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+        <a
+          href={homePrefix}
+          class="tap-target inline-flex items-center gap-2.5 rounded-md pr-2 text-white no-underline hover:opacity-90"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="30 33 48 42"
+            class="h-8 w-9 shrink-0"
+            aria-hidden="true"
+          >
+            <path
+              fill="#E6002E"
+              d="M44.1,37.5h19.8a12.1,12.1 0,0 1,12.1,12.1v8.8a12.1,12.1 0,0 1,-12.1,12.1h-19.8a12.1,12.1 0,0 1,-12.1,-12.1v-8.8a12.1,12.1 0,0 1,12.1,-12.1z"
+            />
+            <g transform="translate(40.2, 40.2) scale(1.15)">
+              <path
+                fill="#FFFFFF"
+                d="M6.5,6A2,2 0,0 1,8.5 8V16A2,2 0,0 1,6.5 18A2,2 0,0 1,4.5 16V8A2,2 0,0 1,6.5 6ZM12.6,6.55L19.1,10.75C20.0,11.33 20.0,12.67 19.1,13.25L12.6,17.45C11.6,18.09 10.3,17.37 10.3,16.2V7.8C10.3,6.63 11.6,5.91 12.6,6.55Z"
+              />
+            </g>
+          </svg>
+          <span class="text-lg font-extrabold tracking-tight text-white">ITube</span>
+          <span class="rounded border border-[#6E1419] bg-[#261012] px-1.5 py-0.5 text-xs font-semibold text-[#FF8A90]">
+            APK
+          </span>
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden items-center gap-1 md:flex">
+          {
+            navLinks.map((item) => (
+              <a
+                href={item.href}
+                class:list={[
+                  'tap-target inline-flex items-center rounded-md px-3 text-sm font-semibold transition-colors',
+                  item.active
+                    ? 'bg-[#1C1C1C] text-white'
+                    : 'text-[#B3B3B3] hover:bg-[#141414] hover:text-white',
+                ]}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="tap-target inline-flex items-center gap-1.5 rounded-md px-3 text-sm font-semibold text-[#B3B3B3] transition-colors hover:bg-[#141414] hover:text-white"
+          >
+            {copy.nav.github}
+            <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M6 3h7v7M13 3 6 10" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a
+            href={altLocaleHref}
+            class="tap-target ml-1 inline-flex items-center justify-center rounded-md border border-[#737373] bg-[#141414] px-3 text-xs font-bold tracking-wide text-white transition-colors hover:bg-[#262626]"
+            aria-label={`Switch language to ${copy.otherLocaleLabel}`}
+          >
+            {copy.otherLocaleLabel}
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2 md:hidden">
+          <a
+            href={altLocaleHref}
+            class="tap-target inline-flex items-center justify-center rounded-md border border-[#737373] bg-[#141414] px-3 text-xs font-bold text-white hover:bg-[#262626]"
+            aria-label={`Switch language to ${copy.otherLocaleLabel}`}
+          >
+            {copy.otherLocaleLabel}
+          </a>
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            class="tap-target inline-flex items-center gap-2 rounded-md border border-[#737373] bg-[#141414] px-3.5 text-sm font-semibold text-white hover:bg-[#262626]"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M3 5h14M3 10h14M3 15h14" stroke-linecap="round" />
+            </svg>
+            <span id="mobile-menu-label" data-menu={copy.nav.menuButton} data-close={copy.nav.closeMenu}>
+              {copy.nav.menuButton}
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="mobile-nav-drawer"
+        hidden
+        class="border-t border-[#2E2E2E] bg-[#0B0B0B] px-4 py-3 md:hidden"
+      >
+        <nav aria-label="Mobile navigation" class="flex flex-col gap-1.5">
+          {
+            navLinks.map((item) => (
+              <a
+                href={item.href}
+                class="tap-target flex items-center rounded-md px-3 text-base font-semibold text-white hover:bg-[#1C1C1C]"
+              >
+                {item.label}
+              </a>
+            ))
+          }
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="tap-target flex items-center justify-between rounded-md px-3 text-base font-semibold text-[#B3B3B3] hover:bg-[#1C1C1C] hover:text-white"
+          >
+            <span>{copy.nav.github}</span>
+            <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M6 3h7v7M13 3 6 10" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="border-t border-[#2E2E2E] bg-[#080808] py-10 sm:py-12">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col justify-between gap-8 md:flex-row md:items-start">
+          <div class="max-w-md space-y-2.5">
+            <div class="flex items-center gap-2.5">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="30 33 48 42" class="h-6 w-7 shrink-0" aria-hidden="true">
+                <path
+                  fill="#E6002E"
+                  d="M44.1,37.5h19.8a12.1,12.1 0,0 1,12.1,12.1v8.8a12.1,12.1 0,0 1,-12.1,12.1h-19.8a12.1,12.1 0,0 1,-12.1,-12.1v-8.8a12.1,12.1 0,0 1,12.1,-12.1z"
+                />
+                <g transform="translate(40.2, 40.2) scale(1.15)">
+                  <path
+                    fill="#FFFFFF"
+                    d="M6.5,6A2,2 0,0 1,8.5 8V16A2,2 0,0 1,6.5 18A2,2 0,0 1,4.5 16V8A2,2 0,0 1,6.5 6ZM12.6,6.55L19.1,10.75C20.0,11.33 20.0,12.67 19.1,13.25L12.6,17.45C11.6,18.09 10.3,17.37 10.3,16.2V7.8C10.3,6.63 11.6,5.91 12.6,6.55Z"
+                  />
+                </g>
+              </svg>
+              <span class="text-base font-extrabold text-white">ITube</span>
+            </div>
+            <p class="text-sm text-[#B3B3B3]">{copy.footer.summary}</p>
+            <p class="text-xs text-[#9A9A9A]">{copy.footer.builtWith}</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+            <a
+              href={REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tap-target inline-flex items-center rounded-md border border-[#2E2E2E] bg-[#141414] px-3.5 text-sm font-medium text-[#B3B3B3] hover:border-[#4A4A4A] hover:text-white"
+            >
+              {copy.footer.sourceCode}
+            </a>
+            <a
+              href={`${REPO_URL}/blob/main/LICENSE`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tap-target inline-flex items-center rounded-md border border-[#2E2E2E] bg-[#141414] px-3.5 text-sm font-medium text-[#B3B3B3] hover:border-[#4A4A4A] hover:text-white"
+            >
+              {copy.footer.license}
+            </a>
+            <a
+              href="https://instagram.com/ilhammsptra_"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tap-target inline-flex items-center rounded-md border border-[#2E2E2E] bg-[#141414] px-3.5 text-sm font-medium text-[#B3B3B3] hover:border-[#4A4A4A] hover:text-white"
+            >
+              {copy.footer.developer}
+            </a>
+          </div>
+        </div>
+
+        <p class="mt-8 border-t border-[#1F1F1F] pt-6 text-xs text-[#9A9A9A]">
+          {copy.footer.disclaimer}
+        </p>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        const toggle = document.getElementById('mobile-menu-toggle');
+        const drawer = document.getElementById('mobile-nav-drawer');
+        const label = document.getElementById('mobile-menu-label');
+        if (!toggle || !drawer || !label) return;
+
+        const setOpen = (open) => {
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          drawer.hidden = !open;
+          label.textContent = open
+            ? label.getAttribute('data-close') || 'Close'
+            : label.getAttribute('data-menu') || 'Menu';
+        };
+
+        toggle.addEventListener('click', () => {
+          const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+          setOpen(!isOpen);
+        });
+
+        drawer.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => setOpen(false));
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            setOpen(false);
+            toggle.focus();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
