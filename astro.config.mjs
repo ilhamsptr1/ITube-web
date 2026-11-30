@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://ilhamsptr1.github.io',
+  site: 'https://imusic.web.id',
   base: '/ITube-web',
   output: 'static',
   i18n: {
