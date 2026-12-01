@@ -5,10 +5,11 @@ export const prerender = true;
 
 export const GET: APIRoute = async () => {
   const bundle = await getReleasesBundle();
+  const { htmlUrl: _omitHtmlUrl, ...publicLatest } = bundle.latest;
 
   return new Response(
     JSON.stringify({
-      latest: bundle.latest,
+      latest: publicLatest,
       source: bundle.source,
       fetchedAt: bundle.fetchedAt,
     }),

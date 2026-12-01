@@ -194,12 +194,10 @@ const cardBadgeIcons: Record<string, string> = {
                     {copy.screens.downloadBuild} {rel.sizeLabel ? `(${rel.sizeLabel})` : ''}
                   </a>
                   <a
-                    href={rel.htmlUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={changelogPath}
                     class="hud-label text-faint hover:text-ink"
                   >
-                    GitHub ↗
+                    {copy.nav.changelog} ↗
                   </a>
                 </div>
               </div>

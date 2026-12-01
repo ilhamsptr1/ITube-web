@@ -62,7 +62,6 @@ export interface CopyBundle {
     changelog: string;
     faq: string;
     downloadCta: string;
-    github: string;
     themeLight: string;
     themeDark: string;
     menuButton: string;
@@ -86,9 +85,9 @@ export interface CopyBundle {
     allReleasesLink: string;
     verifyPrompt: string;
     verifyLink: string;
-    hudGithub: string;
+    hudVerified: string;
     hudPlatforms: string;
-    hudLicense: string;
+    hudFree: string;
     pauseMotion: string;
     playMotion: string;
     statusLoading: string;
@@ -104,7 +103,6 @@ export interface CopyBundle {
     headingLine2Accent: string;
     body: string;
     downloadCta: string;
-    githubCta: string;
     changelogCta: string;
     recommendedLabel: string;
     recommendedBody: string;
@@ -176,7 +174,7 @@ export interface CopyBundle {
     headingAccent: string;
     body: string;
     downloadCta: string;
-    githubCta: string;
+    changelogCta: string;
   };
   changelogPage: {
     index: string;
@@ -187,7 +185,6 @@ export interface CopyBundle {
     subheading: string;
     backHome: string;
     downloadApk: string;
-    githubRelease: string;
     latestBadge: string;
     emptyState: string;
   };
@@ -204,10 +201,8 @@ export interface CopyBundle {
     emailOrHandle: string;
     colApp: string;
     colReleases: string;
-    colCommunity: string;
-    sourceCode: string;
-    reportIssue: string;
-    license: string;
+    colContact: string;
+    verifySha: string;
     disclaimer: string;
     copyrightRight: string;
   };
@@ -219,10 +214,10 @@ export const translations: Record<Locale, CopyBundle> = {
     otherLocaleLabel: 'EN',
     otherLocaleHref: '/en/',
     meta: {
-      homeTitle: 'ITube | Pemutar YouTube Sumber Terbuka Bebas Iklan untuk Android',
+      homeTitle: 'ITube | Pemutar YouTube Bebas Iklan untuk Android & TV',
       homeDescription:
-        'Unduh APK resmi ITube langsung dari GitHub Releases. Pemutar YouTube sumber terbuka untuk Android 8.0+ dan Android TV tanpa iklan, dengan pemutaran latar belakang, PiP, SponsorBlock, dan update otomatis.',
-      changelogTitle: 'Catatan Rilis ITube | Arsip Versi Resmi',
+        'Unduh APK resmi ITube untuk Android 8.0+ dan Android TV tanpa iklan, dilengkapi pemutaran latar belakang, PiP, SponsorBlock, dan update otomatis di aplikasi.',
+      changelogTitle: 'Catatan Rilis ITube | Riwayat Versi Resmi',
       changelogDescription:
         'Seluruh riwayat pembaruan ITube APK dari rilis awal hingga versi terbaru lengkap dengan tautan unduhan langsung dan checksum SHA-256.',
     },
@@ -236,7 +231,6 @@ export const translations: Record<Locale, CopyBundle> = {
       changelog: 'Changelog',
       faq: 'FAQ',
       downloadCta: 'Unduh APK',
-      github: 'GitHub',
       themeLight: 'Ganti ke tema terang',
       themeDark: 'Ganti ke tema gelap',
       menuButton: 'Menu',
@@ -254,36 +248,35 @@ export const translations: Record<Locale, CopyBundle> = {
     hero: {
       headline: 'Pemutar YouTube bebas iklan.',
       subtitle:
-        'ITube adalah aplikasi sumber terbuka untuk Android dan Android TV, gratis dipakai. Nonton lebih fokus dengan kontrol penuh tanpa iklan dan langganan.',
+        'ITube adalah aplikasi pemutar YouTube untuk Android dan Android TV, gratis dipakai. Nonton lebih fokus dengan kontrol penuh tanpa iklan dan langganan.',
       downloadCta: 'Download ITube APK',
       secondaryCta: 'Lihat Tampilan Asli',
       platformLine: 'UNTUK ANDROID 8.0+ · ARM64 & ARMEABI-V7A',
       allReleasesLink: 'Semua versi & catatan rilis (SHA-256)',
       verifyPrompt: 'Ingin cek keaslian file APK?',
       verifyLink: 'Lihat panduan pasang & SHA-256',
-      hudGithub: 'Sumber terbuka di GitHub',
+      hudVerified: 'APK Resmi Terverifikasi SHA-256',
       hudPlatforms: 'Android · Android TV',
-      hudLicense: 'Gratis · Lisensi GPL-3.0',
+      hudFree: 'Gratis Tanpa Langganan',
       pauseMotion: 'Jeda orbit',
       playMotion: 'Putar orbit',
-      statusLoading: 'Memeriksa rilis terbaru di GitHub...',
-      statusSynced: 'Tersinkron dengan GitHub Releases',
-      statusFallback: 'Menggunakan tautan rilis resmi GitHub',
+      statusLoading: 'Memeriksa rilis terbaru...',
+      statusSynced: 'Rilis terbaru siap diunduh',
+      statusFallback: 'Tautan unduhan resmi siap digunakan',
     },
     overview: {
       index: '01',
       eyebrow: 'ITube untuk Android',
-      eyebrowRight: 'Satu APK · Sumber terbuka · GPL-3.0',
+      eyebrowRight: 'Satu APK · Bebas Iklan · Android 8.0+',
       headingLine1: 'Satu APK.',
       headingLine2Prefix: 'Tanpa',
       headingLine2Accent: 'iklan',
-      body: 'Pemutaran bersih tanpa iklan praputar, SponsorBlock otomatis, audio latar belakang saat layar mati, Picture-in-Picture, pencarian channel khusus, dan pembaruan otomatis langsung dari GitHub Releases. Berjalan ringan di ponsel maupun Android TV.',
+      body: 'Pemutaran bersih tanpa iklan praputar, SponsorBlock otomatis, audio latar belakang saat layar mati, Picture-in-Picture, pencarian channel khusus, dan pembaruan otomatis langsung di aplikasi. Berjalan ringan di ponsel maupun Android TV.',
       downloadCta: 'Download ITube APK',
-      githubCta: 'Lihat di GitHub',
       changelogCta: 'Catatan Rilis',
       recommendedLabel: 'Update Otomatis:',
       recommendedBody:
-        'Pasang ITube sekali saja. Saat versi baru rilis di GitHub, notifikasi pembaruan muncul langsung di dalam aplikasi.',
+        'Pasang ITube sekali saja. Saat versi baru tersedia, notifikasi pembaruan muncul langsung di dalam aplikasi.',
       learnMore: 'Lihat riwayat rilis',
       shareLabel: 'Bagikan',
       copyLink: 'Salin link',
@@ -308,7 +301,7 @@ export const translations: Record<Locale, CopyBundle> = {
       lightboxClose: 'Tutup pratinjau',
       lightboxPrev: 'Layar sebelumnya',
       lightboxNext: 'Layar berikutnya',
-      latestStripLabel: 'Rilis GitHub Terbaru',
+      latestStripLabel: 'Rilis Terbaru',
       viewAllChangelog: 'Semua Riwayat Versi',
       downloadBuild: 'Unduh APK',
       items: [
@@ -367,14 +360,14 @@ export const translations: Record<Locale, CopyBundle> = {
       headingAccent: 'kompromi',
       headingSuffix: '.',
       subheading:
-        'Setiap rilis ITube mengutamakan kecepatan pemutaran, transparansi kode sumber, dan kendali penuh bagi pengguna.',
+        'Setiap rilis ITube mengutamakan kecepatan pemutaran, keamanan file yang bisa dicek, dan kendali penuh bagi pengguna.',
       items: [
         {
-          id: 'opensource',
+          id: 'verified',
           index: '01',
-          title: 'Sumber terbuka (GPL-3.0)',
+          title: 'APK resmi & terverifikasi',
           description:
-            'Seluruh kode sumber dan rilis APK dipublikasikan terbuka di GitHub beserta hash SHA-256 yang dapat diverifikasi.',
+            'Setiap rilis ITube.apk disertai checksum SHA-256 resmi agar Anda bisa memastikan keaslian berkas sebelum dipasang.',
         },
         {
           id: 'adfree',
@@ -402,7 +395,7 @@ export const translations: Record<Locale, CopyBundle> = {
           index: '05',
           title: 'Pembaruan otomatis di aplikasi',
           description:
-            'ITube memeriksa rilis terbaru di GitHub saat dibuka dan menampilkan catatan perubahan untuk update satu ketukan.',
+            'ITube memeriksa rilis terbaru secara otomatis saat dibuka dan menampilkan catatan perubahan untuk update satu ketukan.',
         },
         {
           id: 'multidevice',
@@ -417,11 +410,11 @@ export const translations: Record<Locale, CopyBundle> = {
       index: '04',
       eyebrow: 'Cara Pasang',
       eyebrowRight: 'Instalasi langsung & verifikasi SHA-256',
-      bandEyebrow: 'LANGSUNG DARI GITHUB RELEASES',
+      bandEyebrow: 'UNDUHAN RESMI LANGSUNG',
       headingPrefix: 'Pasang di Android',
       headingItalic: 'dalam hitungan detik',
       subheading:
-        'ITube didistribusikan mandiri sebagai APK sumber terbuka. Android hanya meminta izin pasang satu kali pada browser Anda.',
+        'ITube didistribusikan mandiri sebagai file APK resmi. Android hanya meminta izin pasang satu kali pada browser Anda.',
       downloadCta: 'Download ITube APK',
       copyShaCta: 'Salin Checksum SHA-256',
       copiedShaCta: 'SHA-256 Tersalin',
@@ -447,13 +440,13 @@ export const translations: Record<Locale, CopyBundle> = {
       ],
       verifyTitle: 'Verifikasi Integritas APK (Opsional)',
       verifyHint:
-        'Cocokkan hash SHA-256 file ITube.apk di perangkat Anda dengan build resmi GitHub berikut sebelum memasang:',
+        'Cocokkan hash SHA-256 file ITube.apk di perangkat Anda dengan checksum build resmi berikut sebelum memasang:',
       shaLabel: 'SHA-256 Resmi',
-      shaUnavailable: 'Lihat hash pada halaman rilis GitHub',
+      shaUnavailable: 'Checksum tidak tersedia saat ini',
       windowsCmdLabel: 'PowerShell (Windows)',
       linuxCmdLabel: 'Terminal (Linux / macOS)',
       qrTitle: 'Pindai QR untuk Unduh di HP',
-      qrCaption: 'Tautan langsung releases/latest/download/ITube.apk',
+      qrCaption: 'Tautan unduhan langsung ITube.apk terbaru',
     },
     faq: {
       index: '05',
@@ -468,19 +461,19 @@ export const translations: Record<Locale, CopyBundle> = {
           index: '01',
           question: 'Apakah file ITube.apk aman dan tidak dimodifikasi pihak ketiga?',
           answer:
-            'Ya. Semua tautan unduhan di situs ini mengarah langsung ke GitHub Releases resmi milik ilhamsptr1/ITube. Anda dapat mencocokkan nilai SHA-256 pada bagian verifikasi sebelum memasangnya.',
+            'Ya. Semua tombol unduhan di situs ini mengarah langsung ke paket rilis resmi ITube. Anda dapat mencocokkan nilai SHA-256 pada bagian verifikasi sebelum memasangnya di perangkat.',
         },
         {
           index: '02',
           question: 'Mengapa ITube tidak tersedia di Google Play Store?',
           answer:
-            'Pemutar YouTube pihak ketiga dengan pemblokiran iklan dan pemutaran latar belakang tidak diizinkan oleh kebijakan Google Play Store. Distribusi lewat GitHub Releases memungkinkan rilis langsung tanpa hambatan toko aplikasi.',
+            'Pemutar YouTube pihak ketiga dengan pemblokiran iklan dan pemutaran latar belakang tidak diizinkan oleh kebijakan Google Play Store. Distribusi langsung melalui situs ini memungkinkan pembaruan cepat tanpa hambatan toko aplikasi.',
         },
         {
           index: '03',
           question: 'Apakah wajib login akun Google untuk memakai ITube?',
           answer:
-            'Tidak wajib. Anda dapat mencari dan memutar video secara anonim lewat NewPipeExtractor. Login hanya bersifat opsional bila Anda ingin memuat feed dan daftar channel langganan akun Anda.',
+            'Tidak wajib. Anda dapat mencari dan memutar video secara anonim tanpa akun. Login hanya bersifat opsional bila Anda ingin memuat feed dan daftar channel langganan akun Anda.',
         },
         {
           index: '04',
@@ -492,31 +485,30 @@ export const translations: Record<Locale, CopyBundle> = {
           index: '05',
           question: 'Bagaimana cara memperbarui ITube jika ada versi baru?',
           answer:
-            'ITube memiliki pembaruan otomatis (OTA) bawaan. Saat rilis baru tersedia di GitHub Releases, aplikasi akan menampilkan dialog pembaruan ketika dibuka.',
+            'ITube memiliki pembaruan otomatis (OTA) bawaan. Saat rilis baru tersedia, aplikasi akan menampilkan dialog pembaruan ketika dibuka sehingga Anda dapat memperbarui dalam satu ketukan.',
         },
       ],
     },
     finalCta: {
-      eyebrow: 'SUMBER TERBUKA · GRATIS · GPL-3.0',
+      eyebrow: 'GRATIS · ANDROID & ANDROID TV',
       headingPrefix: 'Tonton tanpa',
       headingAccent: 'iklan',
-      body: 'Rilis resmi, catatan perubahan, dan kode sumber ITube selalu tersedia terbuka di GitHub ilhamsptr1/ITube.',
+      body: 'Unduh ITube.apk versi terbaru sekarang dan nikmati pemutaran bersih di ponsel maupun Android TV Anda.',
       downloadCta: 'Download ITube APK',
-      githubCta: 'Buka GitHub',
+      changelogCta: 'Lihat Catatan Rilis',
     },
     changelogPage: {
       index: '01',
       eyebrow: 'Catatan Rilis',
-      eyebrowRight: 'Arsip versi resmi GitHub Releases',
+      eyebrowRight: 'Arsip versi resmi ITube APK',
       headingPrefix: 'Riwayat versi',
       headingAccent: 'ITube',
       subheading:
-        'Setiap pembaruan dipublikasikan terbuka bersama catatan fitur, perbaikan bug, ukuran file, dan tautan unduhan ITube.apk.',
+        'Setiap pembaruan dilengkapi catatan fitur, perbaikan bug, ukuran file, checksum SHA-256, dan tautan unduhan ITube.apk.',
       backHome: 'Kembali ke Beranda',
       downloadApk: 'Unduh ITube.apk',
-      githubRelease: 'Halaman GitHub',
       latestBadge: 'Terbaru',
-      emptyState: 'Belum ada rilis yang tersedia. Periksa halaman GitHub Releases secara langsung.',
+      emptyState: 'Belum ada rilis yang tersedia saat ini.',
     },
     notFound: {
       code: '404',
@@ -529,17 +521,15 @@ export const translations: Record<Locale, CopyBundle> = {
     },
     footer: {
       summary:
-        'Pemutar YouTube sumber terbuka bebas iklan untuk Android 8.0+ dan Android TV. Dibangun di atas NewPipeExtractor, Media3, dan SponsorBlock.',
-      emailOrHandle: '@ilhammsptra_ · ilhamsptr1/ITube',
+        'Pemutar YouTube bebas iklan untuk Android 8.0+ dan Android TV dengan pemutaran latar belakang, PiP, dan SponsorBlock.',
+      emailOrHandle: 'Developer · @ilhammsptra_',
       colApp: 'ITube',
-      colReleases: 'Rilis',
-      colCommunity: 'Komunitas',
-      sourceCode: 'Kode Sumber',
-      reportIssue: 'Lapor Bug',
-      license: 'Lisensi GPL-3.0',
+      colReleases: 'Unduhan',
+      colContact: 'Kontak',
+      verifySha: 'Verifikasi SHA-256',
       disclaimer:
-        'ITube adalah proyek sumber terbuka independen dan tidak berafiliasi dengan Google LLC maupun YouTube.',
-      copyrightRight: 'Gratis dan sumber terbuka',
+        'ITube adalah proyek independen dan tidak berafiliasi dengan Google LLC maupun YouTube.',
+      copyrightRight: 'Gratis untuk Android & Android TV',
     },
   },
   en: {
@@ -547,9 +537,9 @@ export const translations: Record<Locale, CopyBundle> = {
     otherLocaleLabel: 'ID',
     otherLocaleHref: '/',
     meta: {
-      homeTitle: 'ITube | Open-Source Ad-Free YouTube Player for Android',
+      homeTitle: 'ITube | Ad-Free YouTube Player for Android & TV',
       homeDescription:
-        'Download the official ITube APK directly from GitHub Releases. Open-source YouTube player for Android 8.0+ and Android TV with ad-free playback, background audio, PiP, SponsorBlock, and in-app OTA updates.',
+        'Download the official ITube APK for Android 8.0+ and Android TV with ad-free playback, background audio, PiP, SponsorBlock, and in-app OTA updates.',
       changelogTitle: 'ITube Changelog | Official Release Archive',
       changelogDescription:
         'Browse full ITube APK release history from initial build to the latest version with direct APK downloads and SHA-256 verification checksums.',
@@ -564,7 +554,6 @@ export const translations: Record<Locale, CopyBundle> = {
       changelog: 'Changelog',
       faq: 'FAQ',
       downloadCta: 'Download APK',
-      github: 'GitHub',
       themeLight: 'Switch to light theme',
       themeDark: 'Switch to dark theme',
       menuButton: 'Menu',
@@ -582,36 +571,35 @@ export const translations: Record<Locale, CopyBundle> = {
     hero: {
       headline: 'Ad-free YouTube for Android.',
       subtitle:
-        'ITube is an open-source player for Android phones and Android TV, free to use. Built for uninterrupted watching with full control and no subscriptions.',
+        'ITube is a free YouTube player for Android phones and Android TV. Built for uninterrupted watching with full control and no subscriptions.',
       downloadCta: 'Download ITube APK',
       secondaryCta: 'Explore Real Screens',
       platformLine: 'FOR ANDROID 8.0+ · ARM64 & ARMEABI-V7A',
       allReleasesLink: 'All releases & release notes (SHA-256)',
       verifyPrompt: 'Want to verify APK integrity?',
       verifyLink: 'See install guide & SHA-256',
-      hudGithub: 'Open source on GitHub',
+      hudVerified: 'Official SHA-256 Verified APK',
       hudPlatforms: 'Android · Android TV',
-      hudLicense: 'Free · GPL-3.0 License',
+      hudFree: 'Free · No Subscription',
       pauseMotion: 'Pause orbit',
       playMotion: 'Play orbit',
-      statusLoading: 'Checking latest GitHub release...',
-      statusSynced: 'Synced with GitHub Releases',
-      statusFallback: 'Using canonical GitHub release link',
+      statusLoading: 'Checking latest release...',
+      statusSynced: 'Latest release ready to download',
+      statusFallback: 'Official direct download link ready',
     },
     overview: {
       index: '01',
       eyebrow: 'ITube for Android',
-      eyebrowRight: 'One APK · Open source · GPL-3.0',
+      eyebrowRight: 'One APK · Ad-Free · Android 8.0+',
       headingLine1: 'One APK.',
       headingLine2Prefix: 'Zero',
       headingLine2Accent: 'ads',
-      body: 'Clean playback without pre-roll ads, automatic SponsorBlock skipping, screen-off background audio, Picture-in-Picture, dedicated channel search, and built-in updates straight from GitHub Releases. Built for Android phones and TV.',
+      body: 'Clean playback without pre-roll ads, automatic SponsorBlock skipping, screen-off background audio, Picture-in-Picture, dedicated channel search, and built-in app updates. Built for Android phones and TV.',
       downloadCta: 'Download ITube APK',
-      githubCta: 'Browse on GitHub',
       changelogCta: 'Release Notes',
       recommendedLabel: 'Auto Updates:',
       recommendedBody:
-        'Install ITube once. Whenever a new build ships on GitHub, an update prompt appears inside the app for one-tap upgrading.',
+        'Install ITube once. Whenever a new build arrives, an update prompt appears inside the app for one-tap upgrading.',
       learnMore: 'View changelog',
       shareLabel: 'Share',
       copyLink: 'Copy link',
@@ -636,7 +624,7 @@ export const translations: Record<Locale, CopyBundle> = {
       lightboxClose: 'Close preview',
       lightboxPrev: 'Previous screen',
       lightboxNext: 'Next screen',
-      latestStripLabel: 'Latest GitHub Releases',
+      latestStripLabel: 'Latest Releases',
       viewAllChangelog: 'Full Changelog',
       downloadBuild: 'Download APK',
       items: [
@@ -695,14 +683,14 @@ export const translations: Record<Locale, CopyBundle> = {
       headingAccent: 'clean',
       headingSuffix: ' way.',
       subheading:
-        'Every ITube release prioritizes fast native playback, open source code, and complete control on your device.',
+        'Every ITube release prioritizes fast native playback, verifiable APK integrity, and complete control on your device.',
       items: [
         {
-          id: 'opensource',
+          id: 'verified',
           index: '01',
-          title: 'Open source (GPL-3.0)',
+          title: 'Verified official APK',
           description:
-            'All source code and APK builds live openly on GitHub with verifiable SHA-256 digests on every release.',
+            'Every ITube.apk release includes an official SHA-256 digest so you can confirm file authenticity before installing.',
         },
         {
           id: 'adfree',
@@ -730,7 +718,7 @@ export const translations: Record<Locale, CopyBundle> = {
           index: '05',
           title: 'In-app OTA updates',
           description:
-            'ITube checks GitHub Releases automatically on launch and presents release notes for one-tap updating.',
+            'ITube checks for new releases automatically on launch and presents release notes for one-tap updating.',
         },
         {
           id: 'multidevice',
@@ -745,11 +733,11 @@ export const translations: Record<Locale, CopyBundle> = {
       index: '04',
       eyebrow: 'Install & Verify',
       eyebrowRight: 'Direct sideload & SHA-256 verification',
-      bandEyebrow: 'DIRECT FROM GITHUB RELEASES',
+      bandEyebrow: 'DIRECT OFFICIAL DOWNLOAD',
       headingPrefix: 'Install on Android',
       headingItalic: 'in under a minute',
       subheading:
-        'Because ITube ships independently as an open-source APK, Android requests install permission once for your browser.',
+        'Because ITube ships independently as a direct APK package, Android requests install permission once for your browser.',
       downloadCta: 'Download ITube APK',
       copyShaCta: 'Copy SHA-256 Checksum',
       copiedShaCta: 'SHA-256 Copied',
@@ -775,13 +763,13 @@ export const translations: Record<Locale, CopyBundle> = {
       ],
       verifyTitle: 'Optional SHA-256 Verification',
       verifyHint:
-        'Verify that your downloaded ITube.apk matches the official GitHub build byte-for-byte before installing:',
+        'Verify that your downloaded ITube.apk matches the official build checksum byte-for-byte before installing:',
       shaLabel: 'Official SHA-256',
-      shaUnavailable: 'View hash on GitHub Release page',
+      shaUnavailable: 'Checksum currently unavailable',
       windowsCmdLabel: 'PowerShell (Windows)',
       linuxCmdLabel: 'Terminal (Linux / macOS)',
       qrTitle: 'Scan QR on Your Phone',
-      qrCaption: 'Direct link to releases/latest/download/ITube.apk',
+      qrCaption: 'Direct link to the latest ITube.apk',
     },
     faq: {
       index: '05',
@@ -796,19 +784,19 @@ export const translations: Record<Locale, CopyBundle> = {
           index: '01',
           question: 'Is ITube.apk safe and authentic?',
           answer:
-            'Yes. Every download button points straight to official GitHub Releases under ilhamsptr1/ITube. You can match the SHA-256 digest shown above before installing.',
+            'Yes. Every download button points directly to the official ITube release package. You can compare the SHA-256 digest shown above against your downloaded file before installing.',
         },
         {
           index: '02',
           question: 'Why is ITube not on Google Play Store?',
           answer:
-            'Third-party YouTube clients with ad blocking and background audio are not allowed under Google Play Store rules. Distributing via GitHub Releases allows direct updates without store limits.',
+            'Third-party YouTube clients with ad blocking and background audio are not allowed under Google Play Store rules. Direct distribution on this site allows fast updates without store limits.',
         },
         {
           index: '03',
           question: 'Do I have to sign in with a Google account?',
           answer:
-            'No. You can search and watch anonymously via NewPipeExtractor. Signing in is optional if you want to sync your personal feed and subscribed channels.',
+            'No. You can search and watch anonymously without an account. Signing in is optional if you want to sync your personal feed and subscribed channels.',
         },
         {
           index: '04',
@@ -820,31 +808,30 @@ export const translations: Record<Locale, CopyBundle> = {
           index: '05',
           question: 'How do updates work after installation?',
           answer:
-            'ITube includes a built-in OTA updater that checks GitHub Releases on launch and lets you download and install new releases inside the app.',
+            'ITube includes a built-in OTA updater that checks for new builds automatically on launch and lets you download and install updates directly inside the app.',
         },
       ],
     },
     finalCta: {
-      eyebrow: 'OPEN SOURCE · FREE · GPL-3.0',
+      eyebrow: 'FREE · ANDROID & ANDROID TV',
       headingPrefix: 'Watch without',
       headingAccent: 'ads',
-      body: 'Official builds, release notes, and source code are always published openly on GitHub under ilhamsptr1/ITube.',
+      body: 'Download the latest ITube.apk build now and enjoy clean playback on your Android phone or TV.',
       downloadCta: 'Download ITube APK',
-      githubCta: 'View on GitHub',
+      changelogCta: 'View Release Notes',
     },
     changelogPage: {
       index: '01',
       eyebrow: 'Changelog',
-      eyebrowRight: 'Official GitHub Releases archive',
+      eyebrowRight: 'Official ITube APK version archive',
       headingPrefix: 'ITube release',
       headingAccent: 'history',
       subheading:
-        'Every published build ships openly with feature notes, fixes, APK size, and direct download links.',
+        'Every published build ships with feature notes, fixes, APK size, SHA-256 digest, and direct download links.',
       backHome: 'Back to Home',
       downloadApk: 'Download ITube.apk',
-      githubRelease: 'GitHub Release',
       latestBadge: 'Latest',
-      emptyState: 'No releases found right now. Visit GitHub Releases directly.',
+      emptyState: 'No releases available right now.',
     },
     notFound: {
       code: '404',
@@ -857,17 +844,15 @@ export const translations: Record<Locale, CopyBundle> = {
     },
     footer: {
       summary:
-        'Open-source, ad-free YouTube player for Android 8.0+ and Android TV. Built with NewPipeExtractor, Media3, and SponsorBlock.',
-      emailOrHandle: '@ilhammsptra_ · ilhamsptr1/ITube',
+        'Ad-free YouTube player for Android 8.0+ and Android TV with background audio, PiP, and SponsorBlock.',
+      emailOrHandle: 'Developer · @ilhammsptra_',
       colApp: 'ITube',
-      colReleases: 'Releases',
-      colCommunity: 'Community',
-      sourceCode: 'Source Code',
-      reportIssue: 'Report Issue',
-      license: 'GPL-3.0 License',
+      colReleases: 'Downloads',
+      colContact: 'Contact',
+      verifySha: 'Verify SHA-256',
       disclaimer:
-        'ITube is an independent open-source project and is not affiliated with Google LLC or YouTube.',
-      copyrightRight: 'Free and open source',
+        'ITube is an independent project and is not affiliated with Google LLC or YouTube.',
+      copyrightRight: 'Free for Android & Android TV',
     },
   },
 };
