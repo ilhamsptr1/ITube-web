@@ -47,7 +47,7 @@ const navLinks = [
   { href: `${homePrefix}#faq`, label: copy.nav.faq, active: false },
 ];
 
-const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://imusic.web.id';
+const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://itube.ilhamsptr.workers.dev';
 const normalizedCanonical = canonicalPath.startsWith(B) ? canonicalPath : `${B}${canonicalPath}`;
 const canonicalUrl = `${siteBase}${normalizedCanonical}`;
 
