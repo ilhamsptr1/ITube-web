@@ -1,56 +1,154 @@
 ---
-import type { CopyBundle } from '../i18n/translations';
+import QRCode from 'qrcode';
+import { translations, type Locale } from '../i18n/translations';
+import { DIRECT_LATEST_APK_URL, type NormalizedRelease } from '../lib/github-releases';
 
 interface Props {
-  copy: CopyBundle['install'];
-  sha256: string | null;
-  sectionId: string;
+  locale: Locale;
+  latestRelease: NormalizedRelease;
 }
 
-const { copy, sha256, sectionId } = Astro.props;
-const displayHash = sha256 ?? '<sha256-from-github-release>';
+const { locale, latestRelease } = Astro.props;
+const copy = translations[locale];
+
+const qrSvg = await QRCode.toString(DIRECT_LATEST_APK_URL, {
+  type: 'svg',
+  margin: 1,
+  width: 176,
+  color: {
+    dark: '#101014',
+    light: '#faf9f7',
+  },
+});
 ---
 
-<section id={sectionId} class="border-t border-[#1F1F1F] bg-[#080808] py-12 sm:py-16 lg:py-20">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <div class="max-w-2xl space-y-2.5">
-      <p class="text-xs font-bold tracking-wider uppercase text-[#FF6B72]">{copy.eyebrow}</p>
-      <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{copy.heading}</h2>
-      <p class="text-sm text-[#B3B3B3] sm:text-base">{copy.subheading}</p>
+<section id="install" data-choreo="true" class="relative">
+  <span aria-hidden="true" data-draw-rule="true" class="absolute inset-x-0 top-0 h-px origin-left bg-line"></span>
+
+  <div class="relative mx-auto max-w-[1280px] border-x border-line">
+    <span aria-hidden="true" data-draw-tick="true" class="tick tick-half z-[31] -left-[6px] -top-[5px]"></span>
+    <span aria-hidden="true" data-draw-tick="true" class="tick tick-half z-[31] -right-[5px] -top-[5px]"></span>
+
+    <!-- Sticky hairline section header matching ArtCraft 04 -->
+    <div class="sticky top-12 z-30 border-y border-line bg-bg/85 backdrop-blur-md">
+      <div class="flex items-center justify-between gap-4 px-6 py-3 md:px-10">
+        <p class="hud-label text-muted">
+          <span class="text-faint">{copy.install.index}</span>
+          <span aria-hidden="true" class="mx-2 text-faint">/</span>
+          {copy.install.eyebrow}
+        </p>
+        <p class="hud-label hidden text-faint sm:block">{copy.install.eyebrowRight}</p>
+      </div>
     </div>
 
-    <ol class="mt-8 grid grid-cols-1 gap-4 sm:mt-10 md:grid-cols-3 md:gap-5">
+    <!-- Centered sunken band with Instrument Serif italic accent matching ArtCraft 04 / ARTCRAFT STUDIO -->
+    <div class="flex flex-col items-center bg-bg-sunken px-6 py-16 text-center md:px-10 md:py-24">
+      <p data-reveal="true" class="hud-label text-accent-ink">{copy.install.bandEyebrow}</p>
+      <h2
+        data-reveal="true"
+        class="font-display mt-6 max-w-3xl text-balance text-4xl leading-[1.04] tracking-[-0.035em] text-ink-strong sm:text-5xl md:text-6xl"
+      >
+        {copy.install.headingPrefix}{' '}
+        <span class="font-serif-editorial text-[1.08em] tracking-normal">{copy.install.headingItalic}</span>.
+      </h2>
+      <p data-reveal="true" class="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+        {copy.install.subheading}
+      </p>
+      <div data-reveal="true" class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a
+          data-live-apk-link
+          href={latestRelease.apkUrl || DIRECT_LATEST_APK_URL}
+          download="ITube.apk"
+          class="btn-art-primary"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15" aria-hidden="true">
+            <path d="M12 16V3M6 10l6 6 6-6M5 21h14" />
+          </svg>
+          <span>{copy.install.downloadCta}</span>
+        </a>
+        <button
+          type="button"
+          data-copy-sha-btn
+          data-sha={latestRelease.sha256 || ''}
+          data-label={copy.install.copyShaCta}
+          data-copied={copy.install.copiedShaCta}
+          disabled={!latestRelease.sha256}
+          class="btn-art-outline"
+        >
+          <span>{copy.install.copyShaCta}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3-column hairline installation steps -->
+    <ol class="grid gap-px border-t border-line bg-line md:grid-cols-3">
       {
-        copy.steps.map((step) => (
-          <li class="surface-card rounded-xl p-5 sm:p-6">
-            <span class="inline-flex rounded border border-[#6E1419] bg-[#261012] px-2.5 py-1 font-mono text-xs font-bold text-[#FF6B72]">
-              {step.step}
-            </span>
-            <h3 class="mt-4 text-base font-bold text-white sm:text-lg">{step.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-[#B3B3B3]">{step.detail}</p>
+        copy.install.steps.map((s) => (
+          <li data-reveal="true" class="bg-bg p-6 md:p-8">
+            <p class="hud-label text-accent-ink">{s.step}</p>
+            <h3 class="font-display mt-4 text-xl tracking-[-0.02em] text-ink-strong sm:text-2xl">
+              {s.title}
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">{s.detail}</p>
           </li>
         ))
       }
     </ol>
 
-    <div class="surface-card mt-6 rounded-xl p-5 sm:p-6">
-      <h3 class="text-base font-bold text-white">{copy.verifyTitle}</h3>
-      <p class="mt-1.5 text-sm text-[#B3B3B3]">{copy.verifyHint}</p>
+    <!-- SHA-256 verification + QR Code architectural split -->
+    <div class="grid gap-px border-t border-line bg-line lg:grid-cols-[1.6fr_1fr]">
+      <div class="bg-bg p-6 md:p-8">
+        <p class="hud-label text-faint">{copy.install.shaLabel} · <span data-live-version class="text-ink">{latestRelease.tag}</span></p>
+        <h3 class="font-display mt-3 text-2xl tracking-[-0.02em] text-ink-strong">
+          {copy.install.verifyTitle}
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">{copy.install.verifyHint}</p>
 
-      <div class="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
-        <div class="min-w-0 rounded-lg border border-[#2E2E2E] bg-[#0F0F0F] p-3.5">
-          <p class="text-xs font-semibold text-[#9A9A9A]">{copy.windowsCmdLabel}</p>
-          <pre class="mt-1.5 overflow-x-auto font-mono text-xs text-white"><code>Get-FileHash .\ITube.apk -Algorithm SHA256</code></pre>
+        <div class="mt-4 flex flex-col gap-2 border border-line bg-bg-sunken p-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <code
+            data-live-sha
+            class="break-all font-mono text-xs leading-relaxed text-ink-strong"
+          >
+            {latestRelease.sha256 || copy.install.shaUnavailable}
+          </code>
+          <button
+            type="button"
+            data-copy-sha-btn
+            data-sha={latestRelease.sha256 || ''}
+            data-label={copy.overview.copySha}
+            data-copied={copy.overview.copiedSha}
+            disabled={!latestRelease.sha256}
+            class="invert-block hud-label tap-target shrink-0 border border-line-strong bg-bg px-3 py-2 text-ink hover:border-invert-bg hover:text-invert-fg"
+          >
+            <span>{copy.overview.copySha}</span>
+          </button>
         </div>
-        <div class="min-w-0 rounded-lg border border-[#2E2E2E] bg-[#0F0F0F] p-3.5">
-          <p class="text-xs font-semibold text-[#9A9A9A]">{copy.linuxCmdLabel}</p>
-          <pre class="mt-1.5 overflow-x-auto font-mono text-xs text-white"><code>sha256sum ITube.apk</code></pre>
+
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          <div class="border border-line bg-bg-raised p-3.5">
+            <p class="hud-label text-[10px] text-faint">{copy.install.windowsCmdLabel}</p>
+            <code class="mt-1.5 block overflow-x-auto font-mono text-xs text-ink">
+              Get-FileHash ITube.apk -Algorithm SHA256
+            </code>
+          </div>
+          <div class="border border-line bg-bg-raised p-3.5">
+            <p class="hud-label text-[10px] text-faint">{copy.install.linuxCmdLabel}</p>
+            <code class="mt-1.5 block overflow-x-auto font-mono text-xs text-ink">
+              sha256sum ITube.apk
+            </code>
+          </div>
         </div>
       </div>
 
-      <p class="mt-3 font-mono text-xs break-all text-[#B3B3B3]">
-        SHA-256: <span id="install-expected-sha" class="text-white">{displayHash}</span>
-      </p>
+      <div class="flex flex-col items-center justify-center bg-bg p-6 text-center md:p-8">
+        <div
+          class="h-44 w-44 border border-line-strong bg-[#faf9f7] p-2 [&>svg]:h-full [&>svg]:w-full"
+          aria-label={copy.install.qrTitle}
+          set:html={qrSvg}
+        />
+        <p class="hud-label mt-4 text-ink-strong">{copy.install.qrTitle}</p>
+        <p class="mt-1.5 font-mono text-xs text-faint">{copy.install.qrCaption}</p>
+      </div>
     </div>
   </div>
 </section>

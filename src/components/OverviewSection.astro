@@ -1,0 +1,257 @@
+---
+const B = import.meta.env.BASE_URL.replace(/\/$/, '');
+import QRCode from 'qrcode';
+import { translations, type Locale } from '../i18n/translations';
+import { DIRECT_LATEST_APK_URL, REPO_URL, type NormalizedRelease } from '../lib/github-releases';
+
+interface Props {
+  locale: Locale;
+  latestRelease: NormalizedRelease;
+}
+
+const { locale, latestRelease } = Astro.props;
+const copy = translations[locale];
+const changelogPath = locale === 'id' ? `${B}/changelog/` : `${B}/en/changelog/`;
+const homePrefix = locale === 'id' ? `${B}/` : `${B}/en/`;
+
+const qrSvg = await QRCode.toString(DIRECT_LATEST_APK_URL, {
+  type: 'svg',
+  margin: 1,
+  width: 144,
+  color: {
+    dark: '#101014',
+    light: '#faf9f7',
+  },
+});
+
+const moduleIcons: Record<string, string> = {
+  adfree: '<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/>',
+  sponsor: '<polygon points="5 5 13 12 5 19 5 5"/><line x1="17" y1="5" x2="17" y2="19"/>',
+  pip: '<rect x="3" y="4" width="18" height="14"/><rect x="11" y="10" width="8" height="6" fill="currentColor"/>',
+  channels: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/>',
+  ota: '<path d="M21 12a9 9 0 0 0-15.4-6.4L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15.4 6.4L21 16"/><path d="M16 16h5v5"/>',
+  tv: '<rect x="2" y="4" width="20" height="13"/><path d="M8 21h8M12 17v4"/>',
+};
+---
+
+<section id="overview" data-choreo="true" class="relative">
+  <span aria-hidden="true" data-draw-rule="true" class="absolute inset-x-0 top-0 h-px origin-left bg-line"></span>
+
+  <div class="relative mx-auto max-w-[1280px] border-x border-line">
+    <span aria-hidden="true" data-draw-tick="true" class="tick tick-half z-[31] -left-[6px] -top-[5px]"></span>
+    <span aria-hidden="true" data-draw-tick="true" class="tick tick-half z-[31] -right-[5px] -top-[5px]"></span>
+
+    <!-- Sticky hairline section header matching ArtCraft 01 / CRAFTING APPS -->
+    <div class="sticky top-12 z-30 border-y border-line bg-bg/85 backdrop-blur-md">
+      <div class="flex items-center justify-between gap-4 px-6 py-3 md:px-10">
+        <p class="hud-label text-muted">
+          <span class="text-faint">{copy.overview.index}</span>
+          <span aria-hidden="true" class="mx-2 text-faint">/</span>
+          {copy.overview.eyebrow}
+        </p>
+        <p class="hud-label hidden text-faint sm:block">{copy.overview.eyebrowRight}</p>
+      </div>
+    </div>
+
+    <div class="px-6 py-14 md:px-10 md:py-20 xl:flex xl:items-center xl:justify-between xl:gap-14">
+      <div class="min-w-0 max-w-2xl">
+        <h2
+          data-reveal="true"
+          class="font-display text-4xl leading-[1.02] tracking-[-0.035em] text-ink-strong sm:text-5xl md:text-6xl"
+        >
+          {copy.overview.headingLine1}
+          <br />
+          {copy.overview.headingLine2Prefix}{' '}
+          <span class="text-accent-ink">{copy.overview.headingLine2Accent}</span>.
+        </h2>
+
+        <p data-reveal="true" class="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+          {copy.overview.body}
+        </p>
+
+        <div data-reveal="true" class="mt-8 flex flex-col gap-3">
+          <div class="flex w-full flex-col gap-3 max-sm:*:w-full sm:flex-row sm:flex-wrap sm:items-start">
+            <a
+              data-live-apk-link
+              href={latestRelease.apkUrl || DIRECT_LATEST_APK_URL}
+              download="ITube.apk"
+              class="btn-art-primary"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15" aria-hidden="true">
+                <path d="M12 16V3M6 10l6 6 6-6M5 21h14" />
+              </svg>
+              <span>{copy.overview.downloadCta}</span>
+            </a>
+
+            <a
+              href={REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-art-outline"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true">
+                <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.56 2.56 0 0 1 .76-1.61c-2.66-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.24-3.22 4.3 4.3 0 0 1 .12-3.18s1.01-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23a4.3 4.3 0 0 1 .12 3.18 4.64 4.64 0 0 1 1.23 3.22c0 4.61-2.81 5.62-5.48 5.92a2.87 2.87 0 0 1 .82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z" />
+              </svg>
+              <span>{copy.overview.githubCta}</span>
+            </a>
+
+            <a href={changelogPath} class="btn-art-outline">
+              <span>{copy.overview.changelogCta}</span>
+            </a>
+          </div>
+
+          <p class="hud-label mt-1 text-faint">
+            {copy.hero.platformLine} · <span data-live-version class="text-ink">{latestRelease.tag}</span>
+            {latestRelease.sizeLabel && (
+              <>
+                {' · '}
+                <span data-live-size>{latestRelease.sizeLabel}</span>
+              </>
+            )}
+          </p>
+
+          <p class="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+            <strong class="font-semibold text-ink-strong">{copy.overview.recommendedLabel}</strong>{' '}
+            {copy.overview.recommendedBody}{' '}
+            <a
+              href={changelogPath}
+              class="text-ink underline decoration-line-strong underline-offset-4 hover:decoration-current"
+            >
+              {copy.overview.learnMore}
+            </a>
+          </p>
+
+          <!-- Segmented hairline share & SHA toolbar matching ArtCraft -->
+          <div class="mt-4 inline-flex w-fit flex-wrap items-stretch border border-line bg-bg">
+            <span class="hud-label flex items-center border-r border-line px-3 py-2.5 text-faint">
+              {copy.overview.shareLabel}
+            </span>
+            <button
+              type="button"
+              id="copy-site-link-btn"
+              data-label={copy.overview.copyLink}
+              data-copied={copy.overview.copiedLink}
+              class="invert-block hud-label tap-target inline-flex items-center gap-1.5 border-r border-line px-3.5 py-2.5 text-muted hover:text-invert-fg"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>{copy.overview.copyLink}</span>
+            </button>
+            <button
+              type="button"
+              data-copy-sha-btn
+              data-sha={latestRelease.sha256 || ''}
+              data-label={copy.overview.copySha}
+              data-copied={copy.overview.copiedSha}
+              disabled={!latestRelease.sha256}
+              class="invert-block hud-label tap-target inline-flex items-center gap-1.5 border-r border-line px-3.5 py-2.5 text-muted hover:text-invert-fg"
+            >
+              <span>{copy.overview.copySha}</span>
+            </button>
+            <a
+              href={latestRelease.htmlUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="invert-block hud-label tap-target inline-flex items-center px-3.5 py-2.5 text-muted hover:text-invert-fg"
+            >
+              GitHub ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right visual cluster: ArtCraft-style module icon tiles + scannable QR card -->
+      <div class="mt-12 flex flex-col items-center gap-8 xl:mt-0 xl:w-[420px] xl:shrink-0">
+        <nav
+          aria-label="ITube Capabilities"
+          class="grid w-full max-w-[360px] grid-cols-3 gap-x-4 gap-y-6"
+        >
+          {
+            copy.overview.modules.map((mod) => (
+              <a
+                href={`${homePrefix}${mod.href}`}
+                class="group flex flex-col items-center gap-2 text-center"
+              >
+                <span
+                  class="flex h-16 w-16 items-center justify-center rounded-2xl shadow-[0_6px_14px_rgba(0,0,0,0.22)] transition-transform duration-300 ease-out group-hover:-translate-y-1 sm:h-[72px] sm:w-[72px]"
+                  style={`background-color: ${mod.color}; color: ${mod.fg};`}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="square"
+                    stroke-linejoin="miter"
+                    width="28"
+                    height="28"
+                    aria-hidden="true"
+                    set:html={moduleIcons[mod.id] || ''}
+                  />
+                </span>
+                <span class="font-mono text-[11px] font-medium text-ink">{mod.label}</span>
+              </a>
+            ))
+          }
+        </nav>
+
+        <!-- Hairline QR quick-download card -->
+        <div class="flex w-full max-w-[360px] items-center gap-4 border border-line bg-bg-raised p-4">
+          <div
+            class="h-24 w-24 shrink-0 border border-line bg-[#faf9f7] p-1.5 [&>svg]:h-full [&>svg]:w-full"
+            aria-label={copy.overview.qrHeading}
+            set:html={qrSvg}
+          />
+          <div class="min-w-0">
+            <p class="hud-label text-accent-ink">{copy.overview.qrHeading}</p>
+            <p class="mt-1.5 text-xs leading-relaxed text-muted">{copy.overview.qrHint}</p>
+            <p class="mt-2 truncate font-mono text-[10px] text-faint">ITube.apk · <span data-live-version>{latestRelease.tag}</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const copyLinkBtn = document.getElementById('copy-site-link-btn');
+    if (copyLinkBtn) {
+      copyLinkBtn.addEventListener('click', async () => {
+        const span = copyLinkBtn.querySelector('span');
+        const orig = copyLinkBtn.getAttribute('data-label') || 'Copy link';
+        const done = copyLinkBtn.getAttribute('data-copied') || 'Copied';
+        try {
+          await navigator.clipboard.writeText(window.location.href.split('#')[0]);
+          if (span) span.textContent = done;
+          window.setTimeout(() => {
+            if (span) span.textContent = orig;
+          }, 1800);
+        } catch {
+          // Clipboard blocked
+        }
+      });
+    }
+
+    document.querySelectorAll('[data-copy-sha-btn]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const sha = btn.getAttribute('data-sha');
+        if (!sha) return;
+        const orig = btn.getAttribute('data-label') || 'Copy SHA-256';
+        const done = btn.getAttribute('data-copied') || 'SHA copied';
+        const target = btn.querySelector('span') || btn;
+        try {
+          await navigator.clipboard.writeText(sha);
+          target.textContent = done;
+          window.setTimeout(() => {
+            target.textContent = orig;
+          }, 1800);
+        } catch {
+          // Clipboard blocked
+        }
+      });
+    });
+  })();
+</script>

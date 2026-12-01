@@ -1,230 +1,203 @@
 ---
 const B = import.meta.env.BASE_URL.replace(/\/$/, '');
-import QRCode from 'qrcode';
 import { translations, type Locale } from '../i18n/translations';
-import { DIRECT_LATEST_APK_URL, formatReleaseDate, type NormalizedRelease } from '../lib/github-releases';
+import { DIRECT_LATEST_APK_URL, REPO_URL, type NormalizedRelease } from '../lib/github-releases';
 
 interface Props {
   locale: Locale;
   latestRelease: NormalizedRelease;
-  releasesSource: 'github' | 'fallback';
+  releaseSource: 'github' | 'fallback';
 }
 
-const { locale, latestRelease, releasesSource } = Astro.props;
+const { locale, latestRelease, releaseSource } = Astro.props;
 const copy = translations[locale];
 const changelogPath = locale === 'id' ? `${B}/changelog/` : `${B}/en/changelog/`;
-const releasedFormatted = formatReleaseDate(latestRelease.publishedAt, locale);
+const homePrefix = locale === 'id' ? `${B}/` : `${B}/en/`;
 
-const qrSvg = await QRCode.toString(DIRECT_LATEST_APK_URL, {
-  type: 'svg',
-  margin: 1,
-  width: 152,
-  color: {
-    dark: '#000000',
-    light: '#FFFFFF',
-  },
-});
-
-const screens = [
-  {
-    id: 'home',
-    label: copy.hero.screens.home,
-    src: `${B}/screenshots/screen-home.png`,
-    alt: locale === 'id' ? 'Layar Beranda aplikasi ITube di Android' : 'ITube Home screen on Android',
-  },
-  {
-    id: 'channel',
-    label: copy.hero.screens.channel,
-    src: `${B}/screenshots/screen-channel.png`,
-    alt: locale === 'id' ? 'Pencarian Channel dan hasil langganan ITube' : 'ITube Channels search and subscriptions view',
-  },
-  {
-    id: 'player',
-    label: copy.hero.screens.player,
-    src: `${B}/screenshots/screen-player.png`,
-    alt: locale === 'id' ? 'Pemutar video ITube di Android' : 'ITube video player view on Android',
-  },
+const orbitTiles = [
+  { label: 'ITube Home', src: `${B}/screenshots/screen-home.png`, color: '#c40812', arm: 0, phase: 0.08 },
+  { label: 'Media3 Player', src: `${B}/screenshots/screen-player.png`, color: '#2f7bf5', arm: 1, phase: 0.25 },
+  { label: 'Channel Search', src: `${B}/screenshots/screen-channel.png`, color: '#8b5cf6', arm: 2, phase: 0.42 },
+  { label: 'SponsorBlock', src: `${B}/screenshots/screen-player.png`, color: '#14a9c4', arm: 3, phase: 0.58 },
+  { label: 'Android TV', src: `${B}/screenshots/screen-home.png`, color: '#1f9d55', arm: 4, phase: 0.74 },
+  { label: 'Auto OTA', src: `${B}/screenshots/screen-channel.png`, color: '#f26b1d', arm: 5, phase: 0.91 },
 ];
 ---
 
-<section class="hero-glow relative overflow-x-clip py-10 sm:py-14 lg:py-20">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-10">
-      <div class="min-w-0 space-y-6 lg:col-span-7">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span class="inline-flex items-center gap-2 rounded-full border border-[#2E2E2E] bg-[#141414] px-3.5 py-1.5 text-xs font-semibold text-white">
-            <span class="h-2 w-2 rounded-full bg-[#6EE79C]" aria-hidden="true"></span>
-            <span id="hero-version-tag" data-prefix={copy.hero.versionPrefix}>
-              {copy.hero.versionPrefix} {latestRelease.tag}
-            </span>
-          </span>
-          <span
-            id="hero-sync-badge"
-            class="rounded-full border border-[#6E1419] bg-[#261012] px-3 py-1.5 text-xs font-semibold text-[#FF8A90]"
-          >
-            {releasesSource === 'github' ? copy.hero.liveSynced : copy.hero.snapshotMode}
-          </span>
-        </div>
+<section id="hero" class="relative overflow-hidden">
+  <div class="relative flex min-h-[calc(100svh-3rem)] flex-col">
+    <!-- Orbital drafting spiral background canvas matching ArtCraft hero -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+      <canvas id="hero-orbit-canvas" class="h-full w-full"></canvas>
+      <div id="hero-orbit-tiles" class="absolute inset-0 hidden md:block">
+        {
+          orbitTiles.map((tile, idx) => (
+            <div
+              class="orbit-tile absolute left-1/2 top-1/2 -ml-10 -mt-10 h-20 w-20 overflow-hidden rounded-xl border border-line-strong bg-bg-raised shadow-[0_10px_28px_rgba(0,0,0,0.22)] will-change-transform"
+              data-orbit-idx={idx}
+              data-orbit-arm={tile.arm}
+              data-orbit-phase={tile.phase}
+              data-orbit-color={tile.color}
+            >
+              <img
+                src={tile.src}
+                alt=""
+                width="80"
+                height="80"
+                loading="eager"
+                decoding="async"
+                class="h-full w-full object-cover object-top"
+              />
+              <span
+                class="absolute inset-x-0 bottom-0 h-1"
+                style={`background-color: ${tile.color};`}
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
 
-        <div class="space-y-4">
-          <p class="text-xs font-bold tracking-wider uppercase text-[#FF6B72]">{copy.hero.eyebrow}</p>
-          <h1 class="text-[clamp(2rem,3.6vw+1rem,3.35rem)] leading-[1.08] font-extrabold tracking-tight text-white">
-            {copy.hero.title}
-          </h1>
-          <p class="max-w-[60ch] text-base leading-relaxed text-[#B3B3B3] sm:text-lg">
-            {copy.hero.subtitle}
-          </p>
-        </div>
+    <!-- Centered architectural focal content -->
+    <div class="relative z-20 mx-auto flex w-full max-w-[1280px] flex-1 flex-col items-center justify-center px-6 py-24 md:px-10 md:py-14">
+      <div class="relative flex w-full max-w-2xl flex-col items-center text-center">
+        <!-- Soft radial paper/slate veil so foreground typography stays razor sharp over orbit rings -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute -inset-x-12 -inset-y-16 md:-inset-x-28 md:-inset-y-20"
+          style="background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 92%, transparent) 58%, transparent 100%);"
+        ></div>
 
-        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-          <a
-            id="hero-download-btn"
-            href={latestRelease.apkUrl}
-            class="btn-primary w-full sm:w-auto"
-            download="ITube.apk"
-          >
-            <svg class="h-5 w-5 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <!-- Monumental extended ITUBE wordmark with geometric I mark -->
+        <div
+          role="img"
+          aria-label="ITUBE"
+          class="relative z-10 flex items-center justify-center whitespace-nowrap text-ink-strong select-none"
+          style="font-family: var(--font-display); font-weight: 750; font-stretch: 125%; font-size: clamp(3.4rem, 11vw, 6.25rem); line-height: 1; letter-spacing: 0.06em;"
+        >
+          <span class="inline-flex items-center pr-[0.06em]" aria-hidden="true">
+            <svg
+              viewBox="0 0 64 64"
+              width="86"
+              height="86"
+              aria-hidden="true"
+              style="display: inline-block; width: 0.84em; height: 0.84em; vertical-align: -0.05em;"
+            >
               <path
-                fill-rule="evenodd"
-                d="M10 3a.75.75 0 0 1 .75.75v8.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-4 4a.75.75 0 0 1-1.06 0l-4-4a.75.75 0 1 1 1.06-1.06l2.72 2.72V3.75A.75.75 0 0 1 10 3ZM3.5 15.25a.75.75 0 0 1 .75-.75h11.5a.75.75 0 0 1 0 1.5H4.25a.75.75 0 0 1-.75-.75Z"
-                clip-rule="evenodd"
+                d="M17 11h30v10.5H37.8v21H47V53H17V42.5h9.2v-21H17V11Z"
+                fill="var(--brand-red)"
               />
             </svg>
+          </span>
+          <span aria-hidden="true">T</span>
+          <span aria-hidden="true">U</span>
+          <span aria-hidden="true">B</span>
+          <span aria-hidden="true">E</span>
+        </div>
+
+        <h1 class="font-display relative z-10 mt-6 text-3xl leading-[1.06] tracking-[-0.03em] text-ink-strong sm:text-4xl">
+          {copy.hero.headline}
+        </h1>
+
+        <p class="relative z-10 mt-4 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
+          {copy.hero.subtitle}
+        </p>
+
+        <div class="relative z-10 mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
+          <a
+            id="hero-download-btn"
+            href={latestRelease.apkUrl || DIRECT_LATEST_APK_URL}
+            download="ITube.apk"
+            class="btn-art-primary w-full sm:w-auto"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15" aria-hidden="true">
+              <path d="M12 16V3M6 10l6 6 6-6M5 21h14" />
+            </svg>
             <span>{copy.hero.downloadCta}</span>
-            {
-              latestRelease.sizeLabel && (
-                <span
-                  id="hero-size-pill"
-                  class="rounded bg-black/30 px-2 py-0.5 font-mono text-xs font-semibold text-white"
-                >
-                  {latestRelease.sizeLabel}
-                </span>
-              )
-            }
           </a>
 
-          <a href={changelogPath} class="btn-secondary w-full sm:w-auto">
-            {copy.hero.changelogCta}
+          <a
+            href={`${homePrefix}#screens`}
+            class="btn-art-outline w-full sm:w-auto"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="3" y="14" width="7" height="7" />
+              <rect x="14" y="14" width="7" height="7" />
+            </svg>
+            <span>{copy.hero.secondaryCta}</span>
           </a>
         </div>
 
-        <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#B3B3B3] sm:text-sm">
-          <li class="inline-flex items-center gap-2">
-            <span class="h-1.5 w-1.5 rounded-full bg-[#E50914]" aria-hidden="true"></span>
-            {copy.hero.metaAndroid}
-          </li>
-          <li class="inline-flex items-center gap-2">
-            <span class="h-1.5 w-1.5 rounded-full bg-[#E50914]" aria-hidden="true"></span>
-            {copy.hero.metaAbi}
-          </li>
-          <li class="inline-flex items-center gap-2">
-            <span class="h-1.5 w-1.5 rounded-full bg-[#E50914]" aria-hidden="true"></span>
-            {copy.hero.metaLicense}
-          </li>
-          {
-            releasedFormatted && (
-              <li id="hero-released-date" class="inline-flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-[#E50914]" aria-hidden="true"></span>
-                <span>
-                  {copy.hero.releasedLabel}: {releasedFormatted}
-                </span>
-              </li>
-            )
-          }
-        </ul>
+        <!-- Platform, live version, and size micro strip -->
+        <p id="hero-meta-line" class="hud-label relative z-10 mt-5 text-faint">
+          {copy.hero.platformLine} · <span id="hero-version-tag" class="text-ink">{latestRelease.tag}</span>
+          {latestRelease.sizeLabel && (
+            <>
+              {' · '}
+              <span id="hero-size-pill">{latestRelease.sizeLabel}</span>
+            </>
+          )}
+        </p>
 
-        <div class="surface-card flex flex-col justify-between gap-5 rounded-xl p-4 sm:flex-row sm:items-center sm:p-5">
-          <div class="min-w-0 flex-1 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <p class="text-xs font-bold tracking-wider uppercase text-[#B3B3B3]">{copy.hero.shaLabel}</p>
-              <button
-                id="copy-sha-btn"
-                type="button"
-                data-sha={latestRelease.sha256 ?? ''}
-                data-copy={copy.hero.copySha}
-                data-copied={copy.hero.copiedSha}
-                disabled={!latestRelease.sha256}
-                class="tap-target inline-flex items-center gap-1.5 rounded-md border border-[#737373] bg-[#1C1C1C] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#262626] disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                  <rect x="5" y="5" width="8" height="8" rx="1.5" />
-                  <path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H11" stroke-linecap="round" />
-                </svg>
-                <span id="copy-sha-label">{copy.hero.copySha}</span>
-              </button>
-            </div>
-            <p
-              id="hero-sha-value"
-              class="rounded-md border border-[#262626] bg-[#0B0B0B] px-3 py-2 font-mono text-xs break-all text-white"
-            >
-              {latestRelease.sha256 ?? copy.hero.shaUnavailable}
-            </p>
-            <p id="copy-sha-live" class="sr-only" aria-live="polite"></p>
-          </div>
+        <a
+          href={changelogPath}
+          class="relative z-10 mt-2 text-sm text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink"
+        >
+          {copy.hero.allReleasesLink}
+        </a>
 
-          <div class="flex shrink-0 items-center gap-3.5 border-t border-[#262626] pt-4 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5">
-            <div
-              class="h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-white p-1.5 [&>svg]:h-full [&>svg]:w-full"
-              set:html={qrSvg}
-              aria-label={copy.hero.qrCaption}
-            />
-            <div class="max-w-[165px] space-y-1">
-              <p class="text-xs font-bold text-white">{copy.hero.qrTitle}</p>
-              <p class="text-xs leading-snug text-[#B3B3B3]">{copy.hero.qrHint}</p>
-            </div>
-          </div>
+        <p class="relative z-10 mt-6 text-sm text-muted">
+          {copy.hero.verifyPrompt}{' '}
+          <a
+            href={`${homePrefix}#install`}
+            class="text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-current"
+          >
+            {copy.hero.verifyLink}
+          </a>
+        </p>
+
+        <div class="relative z-10 mt-7 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hud-label inline-flex items-center gap-1.5 text-faint transition-colors hover:text-ink"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13" aria-hidden="true">
+              <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.56 2.56 0 0 1 .76-1.61c-2.66-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.24-3.22 4.3 4.3 0 0 1 .12-3.18s1.01-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23a4.3 4.3 0 0 1 .12 3.18 4.64 4.64 0 0 1 1.23 3.22c0 4.61-2.81 5.62-5.48 5.92a2.87 2.87 0 0 1 .82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z" />
+            </svg>
+            <span>{copy.hero.hudGithub}</span>
+          </a>
+          <span class="hud-label text-faint">{copy.hero.hudPlatforms}</span>
+          <span class="hud-label text-faint">{copy.hero.hudLicense}</span>
         </div>
+
+        <p
+          id="hero-sync-status"
+          role="status"
+          aria-live="polite"
+          class="hud-label relative z-10 mt-3 text-[10px] text-faint"
+        >
+          {releaseSource === 'github' ? copy.hero.statusSynced : copy.hero.statusFallback}
+        </p>
       </div>
+    </div>
 
-      <div class="min-w-0 lg:col-span-5">
-        <div class="surface-card rounded-2xl p-4 sm:p-5">
-          <div class="space-y-3">
-            <p class="text-sm font-bold text-white">{copy.hero.showcaseHeading}</p>
-            <div role="tablist" aria-label={copy.hero.showcaseHeading} class="grid grid-cols-3 gap-2">
-              {
-                screens.map((screen, index) => (
-                  <button
-                    type="button"
-                    role="tab"
-                    id={`screen-tab-${screen.id}`}
-                    aria-selected={index === 0 ? 'true' : 'false'}
-                    aria-controls="hero-screen-stage"
-                    data-screen-src={screen.src}
-                    data-screen-alt={screen.alt}
-                    class:list={[
-                      'screen-tab-btn tap-target inline-flex items-center justify-center rounded-md px-2 py-1.5 text-center text-xs leading-tight font-semibold transition-colors',
-                      index === 0
-                        ? 'border border-[#6E1419] bg-[#C40812] text-white'
-                        : 'border border-[#2E2E2E] bg-[#1C1C1C] text-[#B3B3B3] hover:bg-[#262626] hover:text-white',
-                    ]}
-                  >
-                    {screen.label}
-                  </button>
-                ))
-              }
-            </div>
-          </div>
-
-          <div id="hero-screen-stage" class="mt-4 flex justify-center">
-            <div class="w-full max-w-[248px] rounded-[28px] border border-[#3A3A3A] bg-[#0B0B0B] p-2 shadow-2xl sm:max-w-[258px]">
-              <div class="overflow-hidden rounded-[20px] bg-black">
-                <img
-                  id="hero-screen-img"
-                  src={screens[0].src}
-                  alt={screens[0].alt}
-                  width="540"
-                  height="1200"
-                  loading="eager"
-                  decoding="async"
-                  class="aspect-[9/20] w-full object-cover object-top"
-                />
-              </div>
-            </div>
-          </div>
-
-          <p class="mt-3 text-center text-xs text-[#9A9A9A]">{copy.hero.showcaseCaption}</p>
-        </div>
-      </div>
+    <!-- Accessible pause/play motion control for >5s orbital canvas (R-39) -->
+    <div class="relative z-20 mx-auto flex w-full max-w-[1280px] items-center justify-start px-6 pb-5 md:px-10">
+      <button
+        type="button"
+        id="hero-orbit-toggle"
+        aria-pressed="false"
+        data-pause-label={copy.hero.pauseMotion}
+        data-play-label={copy.hero.playMotion}
+        class="invert-block hud-label tap-target inline-flex items-center gap-2 border border-line bg-bg/90 px-3 py-2 text-faint hover:border-invert-bg hover:text-invert-fg"
+      >
+        <span id="orbit-toggle-dot" class="inline-block h-1.5 w-1.5 bg-current" aria-hidden="true"></span>
+        <span id="orbit-toggle-text">{copy.hero.pauseMotion}</span>
+      </button>
     </div>
   </div>
 </section>
@@ -232,119 +205,205 @@ const screens = [
 <script
   is:inline
   define:vars={{
+    releaseApiUrl: `${B}/api/release.json`,
+    statusLoading: copy.hero.statusLoading,
+    statusSynced: copy.hero.statusSynced,
+    statusFallback: copy.hero.statusFallback,
     initialVersion: latestRelease.version,
-    localeCode: locale,
-    versionPrefix: copy.hero.versionPrefix,
-    releasedLabel: copy.hero.releasedLabel,
-    liveSyncedLabel: copy.hero.liveSynced,
   }}
 >
   (() => {
-    // 1. Copy SHA-256 interaction
-    const copyBtn = document.getElementById('copy-sha-btn');
-    const copyLabel = document.getElementById('copy-sha-label');
-    const liveStatus = document.getElementById('copy-sha-live');
-    if (copyBtn && copyLabel) {
-      copyBtn.addEventListener('click', async () => {
-        const sha = copyBtn.getAttribute('data-sha');
-        if (!sha) return;
-        const copiedText = copyBtn.getAttribute('data-copied') || 'Copied';
-        const defaultText = copyBtn.getAttribute('data-copy') || 'Copy';
-        try {
-          await navigator.clipboard.writeText(sha);
-          copyLabel.textContent = copiedText;
-          copyBtn.classList.add('border-[#1E5C34]', 'bg-[#0E2416]', 'text-[#6EE79C]');
-          if (liveStatus) liveStatus.textContent = copiedText;
-          setTimeout(() => {
-            copyLabel.textContent = defaultText;
-            copyBtn.classList.remove('border-[#1E5C34]', 'bg-[#0E2416]', 'text-[#6EE79C]');
-          }, 2400);
-        } catch {
-          // Fallback selection if clipboard permission is restricted
-          const shaEl = document.getElementById('hero-sha-value');
-          if (shaEl) {
-            const range = document.createRange();
-            range.selectNodeContents(shaEl);
-            const sel = window.getSelection();
-            sel?.removeAllRanges();
-            sel?.addRange(range);
-          }
-        }
-      });
-    }
+    // 1. Orbital drafting spiral canvas + orbiting real ITube preview tiles
+    const canvas = document.getElementById('hero-orbit-canvas');
+    const tiles = Array.from(document.querySelectorAll('.orbit-tile'));
+    const toggleBtn = document.getElementById('hero-orbit-toggle');
+    const toggleText = document.getElementById('orbit-toggle-text');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 2. Real ITube screenshot switcher
-    const tabs = Array.from(document.querySelectorAll('.screen-tab-btn'));
-    const screenImg = document.getElementById('hero-screen-img');
-    if (tabs.length > 0 && screenImg instanceof HTMLImageElement) {
-      const activateTab = (target) => {
-        const src = target.getAttribute('data-screen-src');
-        const alt = target.getAttribute('data-screen-alt');
-        if (src) screenImg.src = src;
-        if (alt) screenImg.alt = alt;
+    let paused = reducedMotion;
+    let angle = 0.25;
+    let rafId = 0;
+    let lastTs = 0;
 
-        tabs.forEach((btn) => {
-          const active = btn === target;
-          btn.setAttribute('aria-selected', active ? 'true' : 'false');
-          btn.classList.toggle('bg-[#C40812]', active);
-          btn.classList.toggle('border-[#6E1419]', active);
-          btn.classList.toggle('text-white', active);
-          btn.classList.toggle('bg-[#1C1C1C]', !active);
-          btn.classList.toggle('border-[#2E2E2E]', !active);
-          btn.classList.toggle('text-[#B3B3B3]', !active);
-        });
+    const syncToggleUi = () => {
+      if (!toggleBtn || !toggleText) return;
+      toggleBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      toggleText.textContent = paused
+        ? toggleBtn.getAttribute('data-play-label') || 'Play orbit'
+        : toggleBtn.getAttribute('data-pause-label') || 'Pause orbit';
+    };
+
+    if (canvas instanceof HTMLCanvasElement) {
+      const ctx = canvas.getContext('2d');
+      const heroEl = document.getElementById('hero');
+      const armColors = ['#c40812', '#2f7bf5', '#8b5cf6', '#14a9c4', '#1f9d55', '#f26b1d'];
+
+      const resizeCanvas = () => {
+        if (!heroEl) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = heroEl.clientWidth;
+        const h = heroEl.clientHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        canvas.style.width = `${w}px`;
+        canvas.style.height = `${h}px`;
+        if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       };
 
-      tabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => activateTab(tab));
-        tab.addEventListener('keydown', (event) => {
-          if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-            event.preventDefault();
-            const offset = event.key === 'ArrowRight' ? 1 : -1;
-            const next = tabs[(index + offset + tabs.length) % tabs.length];
-            activateTab(next);
-            next.focus();
+      const drawFrame = (ts) => {
+        if (!ctx || !heroEl) return;
+        const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0;
+        lastTs = ts;
+        if (!paused) {
+          angle += dt * 0.085;
+        }
+
+        const w = heroEl.clientWidth;
+        const h = heroEl.clientHeight;
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+        const minDim = Math.min(w, h);
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Concentric dashed drafting calibration rings
+        const ringRadii = [minDim * 0.28, minDim * 0.4, minDim * 0.53, minDim * 0.67];
+        ringRadii.forEach((r, idx) => {
+          ctx.save();
+          ctx.beginPath();
+          ctx.setLineDash(idx % 2 === 0 ? [5, 8] : [2, 10]);
+          ctx.strokeStyle = isDark ? 'rgba(242,241,238,0.08)' : 'rgba(16,16,20,0.09)';
+          ctx.lineWidth = 1;
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // 6 logarithmic spiral arms matching ArtCraft's hero orbital field
+        const arms = 6;
+        for (let a = 0; a < arms; a++) {
+          const baseTheta = (a / arms) * Math.PI * 2 + angle;
+          ctx.save();
+          ctx.beginPath();
+          const steps = 68;
+          for (let s = 0; s <= steps; s++) {
+            const t = s / steps;
+            const r = minDim * (0.2 + t * 0.64);
+            const theta = baseTheta + t * 2.15;
+            const x = cx + Math.cos(theta) * r * 1.18;
+            const y = cy + Math.sin(theta) * r * 0.88;
+            if (s === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          if (isDark) {
+            const grad = ctx.createRadialGradient(cx, cy, minDim * 0.22, cx, cy, minDim * 0.82);
+            grad.addColorStop(0, 'rgba(242,241,238,0.02)');
+            grad.addColorStop(0.55, `${armColors[a % armColors.length]}66`);
+            grad.addColorStop(1, 'rgba(242,241,238,0.04)');
+            ctx.strokeStyle = grad;
+          } else {
+            ctx.strokeStyle = a % 2 === 0 ? 'rgba(16,16,20,0.2)' : 'rgba(16,16,20,0.1)';
+          }
+          ctx.lineWidth = a % 2 === 0 ? 1.25 : 0.85;
+          ctx.stroke();
+
+          // Small radial drafting ticks along each spiral arm
+          for (let k = 1; k <= 5; k++) {
+            const t = k / 6;
+            const r = minDim * (0.24 + t * 0.56);
+            const theta = baseTheta + t * 2.15;
+            const x = cx + Math.cos(theta) * r * 1.18;
+            const y = cy + Math.sin(theta) * r * 0.88;
+            const nx = Math.cos(theta);
+            const ny = Math.sin(theta);
+            ctx.beginPath();
+            ctx.moveTo(x - nx * 4, y - ny * 4);
+            ctx.lineTo(x + nx * 4, y + ny * 4);
+            ctx.strokeStyle = isDark ? 'rgba(242,241,238,0.16)' : 'rgba(16,16,20,0.16)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // Position orbiting screenshot tiles outside the central text corridor on desktop
+        if (w >= 768) {
+          const rx = Math.max(410, w * 0.44);
+          const ry = Math.max(305, h * 0.43);
+          tiles.forEach((tile) => {
+            const idx = Number(tile.getAttribute('data-orbit-idx') || 0);
+            const theta = (idx / tiles.length) * Math.PI * 2 + angle * 0.9 + 0.38;
+            const x = Math.cos(theta) * rx;
+            const y = Math.sin(theta) * ry;
+            const depth = 0.82 + 0.24 * Math.sin(theta * 1.5 + idx);
+            tile.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${depth.toFixed(3)})`;
+            tile.style.opacity = isDark ? '0.86' : '0.9';
+          });
+        }
+
+        if (!paused) {
+          rafId = window.requestAnimationFrame(drawFrame);
+        } else {
+          rafId = 0;
+        }
+      };
+
+      resizeCanvas();
+      syncToggleUi();
+      drawFrame(performance.now());
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        if (paused) drawFrame(performance.now());
+      });
+
+      const themeObs = new MutationObserver(() => {
+        if (paused) drawFrame(performance.now());
+      });
+      themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          paused = !paused;
+          syncToggleUi();
+          if (!paused && !rafId) {
+            lastTs = performance.now();
+            rafId = window.requestAnimationFrame(drawFrame);
           }
         });
-      });
+      }
     }
 
-    // 3. Progressive fresh GitHub release sync via static release.json refreshed by scheduled builds
-    const CACHE_KEY = 'itube_latest_release_v1';
+    // 2. Progressive live release sync from static/scheduled release.json (R-27 states)
+    const CACHE_KEY = 'itube_latest_release_v2';
     const CACHE_TTL_MS = 5 * 60 * 1000;
+    const statusEl = document.getElementById('hero-sync-status');
 
-    const applyRelease = (rel) => {
+    const applyRelease = (rel, source) => {
       if (!rel || !rel.tag) return;
-      const versionEl = document.getElementById('hero-version-tag');
-      const syncEl = document.getElementById('hero-sync-badge');
-      const dlBtn = document.getElementById('hero-download-btn');
-      const sizePill = document.getElementById('hero-size-pill');
-      const shaValueEl = document.getElementById('hero-sha-value');
-      const installShaEl = document.getElementById('install-expected-sha');
-      const dateEl = document.getElementById('hero-released-date');
+      const versionEls = document.querySelectorAll('#hero-version-tag, [data-live-version]');
+      const sizeEls = document.querySelectorAll('#hero-size-pill, [data-live-size]');
+      const dlLinks = document.querySelectorAll('#hero-download-btn, [data-live-apk-link]');
+      const shaEls = document.querySelectorAll('[data-live-sha]');
+      const shaCopyBtns = document.querySelectorAll('[data-copy-sha-btn]');
 
-      if (versionEl) versionEl.textContent = `${versionPrefix} ${rel.tag}`;
-      if (syncEl) syncEl.textContent = liveSyncedLabel;
-      if (dlBtn instanceof HTMLAnchorElement && rel.apkUrl) dlBtn.href = rel.apkUrl;
-      if (sizePill && rel.sizeLabel) sizePill.textContent = rel.sizeLabel;
-      if (rel.sha256) {
-        if (shaValueEl) shaValueEl.textContent = rel.sha256;
-        if (installShaEl) installShaEl.textContent = rel.sha256;
-        if (copyBtn) {
-          copyBtn.setAttribute('data-sha', rel.sha256);
-          copyBtn.removeAttribute('disabled');
-        }
+      versionEls.forEach((el) => (el.textContent = rel.tag));
+      if (rel.sizeLabel) sizeEls.forEach((el) => (el.textContent = rel.sizeLabel));
+      if (rel.apkUrl) {
+        dlLinks.forEach((el) => {
+          if (el instanceof HTMLAnchorElement) el.href = rel.apkUrl;
+        });
       }
-      if (dateEl && rel.publishedAt) {
-        const parsed = new Date(rel.publishedAt);
-        if (!Number.isNaN(parsed.getTime())) {
-          const fmt = new Intl.DateTimeFormat(localeCode === 'id' ? 'id-ID' : 'en-US', {
-            day: 'numeric',
-            month: 'short',
-            year: 'numeric',
-          }).format(parsed);
-          dateEl.lastElementChild.textContent = `${releasedLabel}: ${fmt}`;
-        }
+      if (rel.sha256) {
+        shaEls.forEach((el) => (el.textContent = rel.sha256));
+        shaCopyBtns.forEach((btn) => {
+          btn.setAttribute('data-sha', rel.sha256);
+          btn.removeAttribute('disabled');
+        });
+      }
+      if (statusEl) {
+        statusEl.textContent = source === 'github' ? statusSynced : statusFallback;
       }
     };
 
@@ -353,27 +412,36 @@ const screens = [
       if (cachedRaw) {
         const cached = JSON.parse(cachedRaw);
         if (cached && Date.now() - cached.savedAt < CACHE_TTL_MS && cached.latest) {
-          if (cached.latest.version !== initialVersion) applyRelease(cached.latest);
+          if (cached.latest.version !== initialVersion) {
+            applyRelease(cached.latest, cached.source);
+          }
           return;
         }
       }
     } catch {
-      // Ignore storage failures in restricted browsing modes
+      // Ignore storage failures
     }
 
-    fetch(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/release.json`)
+    if (statusEl) statusEl.textContent = statusLoading;
+    fetch(releaseApiUrl)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (!data || !data.latest) return;
-        applyRelease(data.latest);
+        if (!data || !data.latest) {
+          if (statusEl) statusEl.textContent = statusFallback;
+          return;
+        }
+        applyRelease(data.latest, data.source);
         try {
-          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), latest: data.latest }));
+          sessionStorage.setItem(
+            CACHE_KEY,
+            JSON.stringify({ savedAt: Date.now(), latest: data.latest, source: data.source })
+          );
         } catch {
-          // Ignore storage quota errors
+          // Ignore quota errors
         }
       })
       .catch(() => {
-        // Static build metadata remains intact
+        if (statusEl) statusEl.textContent = statusFallback;
       });
   })();
 </script>

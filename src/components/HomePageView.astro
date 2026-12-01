@@ -1,12 +1,13 @@
 ---
-const B = import.meta.env.BASE_URL.replace(/\/$/, '');
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroDownload from './HeroDownload.astro';
+import OverviewSection from './OverviewSection.astro';
+import ScreenLineup from './ScreenLineup.astro';
 import FeatureGrid from './FeatureGrid.astro';
 import InstallGuide from './InstallGuide.astro';
 import FaqSection from './FaqSection.astro';
 import { translations, type Locale } from '../i18n/translations';
-import { formatReleaseDate, getReleasesBundle } from '../lib/github-releases';
+import { DIRECT_LATEST_APK_URL, REPO_URL, getReleasesBundle } from '../lib/github-releases';
 
 interface Props {
   locale: Locale;
@@ -15,12 +16,17 @@ interface Props {
 const { locale } = Astro.props;
 const copy = translations[locale];
 const bundle = await getReleasesBundle();
-const recentReleases = bundle.releases.slice(0, 3);
-const canonicalPath = locale === 'id' ? `${B}/` : `${B}/en/`;
-const changelogPath = locale === 'id' ? `${B}/changelog/` : `${B}/en/changelog/`;
-const featureAnchor = 'fitur';
-const installAnchor = 'pasang';
-const faqAnchor = 'faq';
+const canonicalPath = locale === 'id' ? '/' : '/en/';
+
+const sectionItems = [
+  { id: 'hero', label: copy.sectionsIndex.hero },
+  { id: 'overview', label: copy.sectionsIndex.overview },
+  { id: 'screens', label: copy.sectionsIndex.screens },
+  { id: 'principles', label: copy.sectionsIndex.principles },
+  { id: 'install', label: copy.sectionsIndex.install },
+  { id: 'faq', label: copy.sectionsIndex.faq },
+  { id: 'start', label: copy.sectionsIndex.start },
+];
 ---
 
 <BaseLayout
@@ -29,84 +35,78 @@ const faqAnchor = 'faq';
   description={copy.meta.homeDescription}
   canonicalPath={canonicalPath}
   pageType="home"
+  sectionItems={sectionItems}
 >
   <HeroDownload
     locale={locale}
     latestRelease={bundle.latest}
-    releasesSource={bundle.source}
+    releaseSource={bundle.source}
   />
 
-  <section class="border-t border-[#1F1F1F] bg-[#080808] py-12 sm:py-16">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div class="max-w-2xl space-y-2">
-          <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-            {copy.latestNotes.heading}
-          </h2>
-          <p class="text-sm text-[#B3B3B3] sm:text-base">{copy.latestNotes.subheading}</p>
+  <OverviewSection
+    locale={locale}
+    latestRelease={bundle.latest}
+  />
+
+  <ScreenLineup
+    locale={locale}
+    recentReleases={bundle.releases}
+  />
+
+  <FeatureGrid locale={locale} />
+
+  <InstallGuide
+    locale={locale}
+    latestRelease={bundle.latest}
+  />
+
+  <FaqSection locale={locale} />
+
+  <!-- Final monumental display CTA matching ArtCraft #start ("Build it with us.") -->
+  <section id="start" data-choreo="true" class="relative">
+    <span aria-hidden="true" data-draw-rule="true" class="absolute inset-x-0 top-0 h-px origin-left bg-line"></span>
+
+    <div class="relative mx-auto max-w-[1280px] border-x border-line">
+      <span aria-hidden="true" data-draw-tick="true" class="tick tick-half z-[31] -left-[6px] -top-[5px]"></span>
+      <span aria-hidden="true" data-draw-tick="true" class="tick tick-half z-[31] -right-[5px] -top-[5px]"></span>
+
+      <div class="flex flex-col items-center px-6 py-20 text-center md:py-28">
+        <p class="hud-label text-faint">{copy.finalCta.eyebrow}</p>
+        <h2
+          data-reveal="true"
+          class="font-display mt-6 max-w-4xl text-5xl leading-[0.98] tracking-[-0.04em] text-ink-strong sm:text-6xl md:text-7xl"
+        >
+          {copy.finalCta.headingPrefix}{' '}
+          <span class="text-accent-ink">{copy.finalCta.headingAccent}</span>.
+        </h2>
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+          {copy.finalCta.body}
+        </p>
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <a
+            data-live-apk-link
+            href={bundle.latest.apkUrl || DIRECT_LATEST_APK_URL}
+            download="ITube.apk"
+            class="btn-art-primary"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15" aria-hidden="true">
+              <path d="M12 16V3M6 10l6 6 6-6M5 21h14" />
+            </svg>
+            <span>{copy.finalCta.downloadCta}</span>
+          </a>
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-art-outline"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true">
+              <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.56 2.56 0 0 1 .76-1.61c-2.66-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.24-3.22 4.3 4.3 0 0 1 .12-3.18s1.01-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23a4.3 4.3 0 0 1 .12 3.18 4.64 4.64 0 0 1 1.23 3.22c0 4.61-2.81 5.62-5.48 5.92a2.87 2.87 0 0 1 .82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z" />
+            </svg>
+            <span>{copy.finalCta.githubCta}</span>
+          </a>
         </div>
-        <a href={changelogPath} class="btn-secondary shrink-0 self-start sm:self-auto">
-          {copy.latestNotes.viewAll}
-        </a>
-      </div>
-
-      <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
-        {
-          recentReleases.map((rel, index) => {
-            const firstItems = rel.sections.flatMap((sec) => sec.items).slice(0, 3);
-            const relDate = formatReleaseDate(rel.publishedAt, locale);
-            return (
-              <article class="surface-card flex flex-col justify-between rounded-xl p-5 sm:p-6">
-                <div>
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="font-mono text-base font-bold text-white">{rel.tag}</span>
-                    {index === 0 ? (
-                      <span class="rounded border border-[#6E1419] bg-[#261012] px-2.5 py-0.5 text-xs font-bold text-[#FF8A90]">
-                        {copy.changelogPage.latestBadge}
-                      </span>
-                    ) : (
-                      relDate && <span class="text-xs text-[#9A9A9A]">{relDate}</span>
-                    )}
-                  </div>
-                  {index === 0 && relDate && (
-                    <p class="mt-1 text-xs text-[#9A9A9A]">{relDate}</p>
-                  )}
-                  <ul class="mt-4 space-y-2 text-sm leading-relaxed text-[#B3B3B3]">
-                    {firstItems.map((note) => (
-                      <li class="flex items-start gap-2">
-                        <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E50914]" aria-hidden="true" />
-                        <span>{note}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-[#262626] pt-4 text-xs font-semibold">
-                  <a
-                    href={rel.apkUrl}
-                    download="ITube.apk"
-                    class="tap-target inline-flex items-center text-white underline decoration-[#E50914] underline-offset-4 hover:text-[#FF8A90]"
-                  >
-                    {copy.latestNotes.downloadVersion}
-                  </a>
-                  <a
-                    href={rel.htmlUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="tap-target inline-flex items-center text-[#B3B3B3] hover:text-white"
-                  >
-                    {copy.latestNotes.viewOnGithub}
-                  </a>
-                </div>
-              </article>
-            );
-          })
-        }
       </div>
     </div>
   </section>
-
-  <FeatureGrid copy={copy.features} sectionId={featureAnchor} />
-  <InstallGuide copy={copy.install} sha256={bundle.latest.sha256} sectionId={installAnchor} />
-  <FaqSection copy={copy.faq} sectionId={faqAnchor} />
 </BaseLayout>

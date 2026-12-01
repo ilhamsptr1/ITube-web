@@ -1,8 +1,13 @@
 ---
 const B = import.meta.env.BASE_URL.replace(/\/$/, '');
 import { translations, type Locale } from '../i18n/translations';
-import { REPO_URL } from '../lib/github-releases';
+import { DIRECT_LATEST_APK_URL, REPO_URL } from '../lib/github-releases';
 import '../styles/global.css';
+
+interface SectionIndexItem {
+  id: string;
+  label: string;
+}
 
 interface Props {
   locale: Locale;
@@ -10,9 +15,18 @@ interface Props {
   description: string;
   canonicalPath: string;
   pageType?: 'home' | 'changelog' | 'notFound';
+  sectionItems?: SectionIndexItem[];
 }
 
-const { locale, title, description, canonicalPath, pageType = 'home' } = Astro.props;
+const {
+  locale,
+  title,
+  description,
+  canonicalPath,
+  pageType = 'home',
+  sectionItems = [],
+} = Astro.props;
+
 const copy = translations[locale];
 const homePrefix = locale === 'id' ? `${B}/` : `${B}/en/`;
 const changelogPath = locale === 'id' ? `${B}/changelog/` : `${B}/en/changelog/`;
@@ -24,14 +38,23 @@ const altLocaleHref =
     : `${B}${copy.otherLocaleHref}`;
 
 const navLinks = [
-  { href: `${homePrefix}#fitur`, label: copy.nav.features, active: false },
-  { href: `${homePrefix}#pasang`, label: copy.nav.install, active: false },
+  { href: homePrefix, label: copy.nav.home, active: pageType === 'home' },
+  { href: `${homePrefix}#overview`, label: copy.nav.overview, active: false },
+  { href: `${homePrefix}#screens`, label: copy.nav.screens, active: false },
+  { href: `${homePrefix}#principles`, label: copy.nav.principles, active: false },
+  { href: `${homePrefix}#install`, label: copy.nav.install, active: false },
   { href: changelogPath, label: copy.nav.changelog, active: pageType === 'changelog' },
   { href: `${homePrefix}#faq`, label: copy.nav.faq, active: false },
 ];
 
 const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://imusic.web.id';
-const canonicalUrl = `${siteBase}${canonicalPath}`;
+const normalizedCanonical = canonicalPath.startsWith(B) ? canonicalPath : `${B}${canonicalPath}`;
+const canonicalUrl = `${siteBase}${normalizedCanonical}`;
+
+const rulerTicks = Array.from({ length: 101 }, (_, i) => ({
+  pct: i,
+  major: i % 5 === 0,
+}));
 ---
 
 <!doctype html>
@@ -39,76 +62,204 @@ const canonicalUrl = `${siteBase}${canonicalPath}`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#f2f1ee" />
     <link rel="icon" type="image/svg+xml" href={`${B}/favicon.svg`} />
     <link rel="canonical" href={canonicalUrl} />
+
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:site_name" content="ITube" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Geist+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
     />
+
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('itube-theme');
+          const theme = saved === 'dark' || saved === 'light' ? saved : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#121316' : '#f2f1ee');
+        } catch {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('js-choreo');
+        }
+      })();
+    </script>
   </head>
-  <body class="bg-black text-white antialiased selection:bg-[#C40812] selection:text-white">
-    <a
-      href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-[#C40812] focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white"
+
+  <body class="bg-bg text-ink antialiased">
+    <a href="#main-content" class="skip-link">{copy.nav.skipToContent}</a>
+
+    <nav
+      id="site-nav"
+      aria-label="Primary"
+      class="sticky top-0 left-0 z-50 w-full border-b border-line bg-bg/95 backdrop-blur-sm"
     >
-      {copy.nav.skipToContent}
-    </a>
-
-    <header class="sticky top-0 z-40 border-b border-[#2E2E2E] bg-black/92 backdrop-blur-md">
-      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
-        <a
-          href={homePrefix}
-          class="tap-target inline-flex items-center gap-2.5 rounded-md pr-2 text-white no-underline hover:opacity-90"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="30 33 48 42"
-            class="h-8 w-9 shrink-0"
-            aria-hidden="true"
+      <div class="flex min-h-12 items-stretch justify-between">
+        <div class="flex min-w-0 items-stretch">
+          <a
+            href={homePrefix}
+            aria-label="ITube"
+            class="tap-target flex items-center gap-2.5 border-r border-line px-4 transition-opacity hover:opacity-75 sm:px-5"
           >
-            <path
-              fill="#E6002E"
-              d="M44.1,37.5h19.8a12.1,12.1 0,0 1,12.1,12.1v8.8a12.1,12.1 0,0 1,-12.1,12.1h-19.8a12.1,12.1 0,0 1,-12.1,-12.1v-8.8a12.1,12.1 0,0 1,12.1,-12.1z"
-            />
-            <g transform="translate(40.2, 40.2) scale(1.15)">
+            <svg
+              viewBox="0 0 64 64"
+              width="24"
+              height="24"
+              aria-hidden="true"
+              class="h-6 w-6 shrink-0"
+            >
               <path
-                fill="#FFFFFF"
-                d="M6.5,6A2,2 0,0 1,8.5 8V16A2,2 0,0 1,6.5 18A2,2 0,0 1,4.5 16V8A2,2 0,0 1,6.5 6ZM12.6,6.55L19.1,10.75C20.0,11.33 20.0,12.67 19.1,13.25L12.6,17.45C11.6,18.09 10.3,17.37 10.3,16.2V7.8C10.3,6.63 11.6,5.91 12.6,6.55Z"
+                d="M17 11h30v10.5H37.8v21H47V53H17V42.5h9.2v-21H17V11Z"
+                fill="var(--brand-red)"
               />
-            </g>
-          </svg>
-          <span class="text-lg font-extrabold tracking-tight text-white">ITube</span>
-          <span class="rounded border border-[#6E1419] bg-[#261012] px-1.5 py-0.5 text-xs font-semibold text-[#FF8A90]">
-            APK
-          </span>
-        </a>
+            </svg>
+            <span class="font-display text-sm font-bold tracking-[0.06em] text-ink-strong sm:hidden">
+              ITUBE
+            </span>
+          </a>
 
-        <nav aria-label="Main navigation" class="hidden items-center gap-1 md:flex">
+          <div class="hidden min-w-0 items-stretch lg:flex">
+            <ul class="flex h-full items-stretch">
+              {
+                navLinks.map((item) => (
+                  <li class="flex items-stretch">
+                    <a
+                      href={item.href}
+                      aria-current={item.active ? 'page' : undefined}
+                      class:list={[
+                        'group hud-label flex h-full items-center whitespace-nowrap px-2.5',
+                        item.active ? 'text-ink' : 'text-muted hover:text-ink',
+                      ]}
+                    >
+                      <span
+                        class:list={[
+                          'flex items-center px-1.5 py-0.5 transition-colors duration-100 group-hover:bg-invert-bg group-hover:text-invert-fg',
+                          item.active && 'bg-invert-bg text-invert-fg',
+                        ]}
+                      >
+                        {item.label}
+                      </span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div class="flex items-stretch">
+          <a
+            href={altLocaleHref}
+            class="group hud-label tap-target flex items-center justify-center whitespace-nowrap border-l border-line px-3 text-muted hover:text-ink sm:px-4"
+            aria-label={`Switch language to ${copy.otherLocaleLabel}`}
+          >
+            <span class="px-1.5 py-0.5 transition-colors duration-100 group-hover:bg-invert-bg group-hover:text-invert-fg">
+              {copy.otherLocaleLabel}
+            </span>
+          </a>
+
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="ITube GitHub Repository"
+            class="invert-block tap-target hidden w-12 items-center justify-center border-l border-line text-muted hover:text-invert-fg sm:flex"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17" aria-hidden="true">
+              <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.56 2.56 0 0 1 .76-1.61c-2.66-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.24-3.22 4.3 4.3 0 0 1 .12-3.18s1.01-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23a4.3 4.3 0 0 1 .12 3.18 4.64 4.64 0 0 1 1.23 3.22c0 4.61-2.81 5.62-5.48 5.92a2.87 2.87 0 0 1 .82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z" />
+            </svg>
+          </a>
+
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            class="invert-block tap-target flex w-12 items-center justify-center border-l border-line text-muted hover:text-invert-fg"
+            aria-label={copy.nav.themeDark}
+            data-label-light={copy.nav.themeLight}
+            data-label-dark={copy.nav.themeDark}
+          >
+            <svg
+              id="theme-icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="square"
+              width="16"
+              height="16"
+              aria-hidden="true"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+            <svg
+              id="theme-icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="square"
+              width="16"
+              height="16"
+              aria-hidden="true"
+              class="hidden"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+
+          <a
+            href={DIRECT_LATEST_APK_URL}
+            download="ITube.apk"
+            class="tap-target hidden items-center justify-center gap-2 border-l border-line bg-invert-bg px-5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] whitespace-nowrap text-invert-fg transition-opacity duration-150 hover:opacity-80 sm:inline-flex"
+          >
+            {copy.nav.downloadCta}
+          </a>
+
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            aria-label={copy.nav.menuButton}
+            class="invert-block tap-target flex items-center justify-center gap-2 border-l border-line px-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-ink lg:hidden"
+          >
+            <span id="mobile-menu-label">{copy.nav.menuButton}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav-drawer" hidden class="border-t border-line bg-bg lg:hidden">
+        <div class="grid gap-px bg-line">
           {
             navLinks.map((item) => (
               <a
                 href={item.href}
                 class:list={[
-                  'tap-target inline-flex items-center rounded-md px-3 text-sm font-semibold transition-colors',
-                  item.active
-                    ? 'bg-[#1C1C1C] text-white'
-                    : 'text-[#B3B3B3] hover:bg-[#141414] hover:text-white',
+                  'hud-label tap-target flex items-center justify-between bg-bg px-6 py-3.5 transition-colors hover:bg-invert-bg hover:text-invert-fg',
+                  item.active ? 'font-bold text-ink-strong' : 'text-ink',
                 ]}
               >
-                {item.label}
+                <span>{item.label}</span>
+                {item.active && <span class="bg-invert-bg px-1.5 py-0.5 text-[10px] text-invert-fg">ACTIVE</span>}
               </a>
             ))
           }
@@ -116,169 +267,389 @@ const canonicalUrl = `${siteBase}${canonicalPath}`;
             href={REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            class="tap-target inline-flex items-center gap-1.5 rounded-md px-3 text-sm font-semibold text-[#B3B3B3] transition-colors hover:bg-[#141414] hover:text-white"
-          >
-            {copy.nav.github}
-            <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-              <path d="M6 3h7v7M13 3 6 10" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </a>
-          <a
-            href={altLocaleHref}
-            class="tap-target ml-1 inline-flex items-center justify-center rounded-md border border-[#737373] bg-[#141414] px-3 text-xs font-bold tracking-wide text-white transition-colors hover:bg-[#262626]"
-            aria-label={`Switch language to ${copy.otherLocaleLabel}`}
-          >
-            {copy.otherLocaleLabel}
-          </a>
-        </nav>
-
-        <div class="flex items-center gap-2 md:hidden">
-          <a
-            href={altLocaleHref}
-            class="tap-target inline-flex items-center justify-center rounded-md border border-[#737373] bg-[#141414] px-3 text-xs font-bold text-white hover:bg-[#262626]"
-            aria-label={`Switch language to ${copy.otherLocaleLabel}`}
-          >
-            {copy.otherLocaleLabel}
-          </a>
-          <button
-            id="mobile-menu-toggle"
-            type="button"
-            class="tap-target inline-flex items-center gap-2 rounded-md border border-[#737373] bg-[#141414] px-3.5 text-sm font-semibold text-white hover:bg-[#262626]"
-            aria-expanded="false"
-            aria-controls="mobile-nav-drawer"
-          >
-            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-              <path d="M3 5h14M3 10h14M3 15h14" stroke-linecap="round" />
-            </svg>
-            <span id="mobile-menu-label" data-menu={copy.nav.menuButton} data-close={copy.nav.closeMenu}>
-              {copy.nav.menuButton}
-            </span>
-          </button>
-        </div>
-      </div>
-
-      <div
-        id="mobile-nav-drawer"
-        hidden
-        class="border-t border-[#2E2E2E] bg-[#0B0B0B] px-4 py-3 md:hidden"
-      >
-        <nav aria-label="Mobile navigation" class="flex flex-col gap-1.5">
-          {
-            navLinks.map((item) => (
-              <a
-                href={item.href}
-                class="tap-target flex items-center rounded-md px-3 text-base font-semibold text-white hover:bg-[#1C1C1C]"
-              >
-                {item.label}
-              </a>
-            ))
-          }
-          <a
-            href={REPO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="tap-target flex items-center justify-between rounded-md px-3 text-base font-semibold text-[#B3B3B3] hover:bg-[#1C1C1C] hover:text-white"
+            class="hud-label tap-target flex items-center justify-between bg-bg px-6 py-3.5 text-ink transition-colors hover:bg-invert-bg hover:text-invert-fg"
           >
             <span>{copy.nav.github}</span>
-            <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-              <path d="M6 3h7v7M13 3 6 10" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
+            <span aria-hidden="true">↗</span>
           </a>
-        </nav>
+          <div class="bg-bg p-4">
+            <a
+              href={DIRECT_LATEST_APK_URL}
+              download="ITube.apk"
+              class="btn-art-primary w-full"
+            >
+              {copy.nav.downloadCta}
+            </a>
+          </div>
+        </div>
       </div>
-    </header>
+    </nav>
 
-    <main id="main-content">
+    <main id="main-content" class="relative">
       <slot />
     </main>
 
-    <footer class="border-t border-[#2E2E2E] bg-[#080808] py-10 sm:py-12">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="flex flex-col justify-between gap-8 md:flex-row md:items-start">
-          <div class="max-w-md space-y-2.5">
-            <div class="flex items-center gap-2.5">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="30 33 48 42" class="h-6 w-7 shrink-0" aria-hidden="true">
+    <footer class="border-t border-line bg-bg">
+      <div class="mx-auto max-w-[1280px] border-x border-line">
+        <div class="grid gap-px bg-line md:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+          <div class="bg-bg p-6 md:col-span-3 md:p-10 lg:col-span-1">
+            <a href={homePrefix} class="inline-flex items-center gap-2.5 text-ink-strong">
+              <svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" class="h-7 w-7 shrink-0">
                 <path
-                  fill="#E6002E"
-                  d="M44.1,37.5h19.8a12.1,12.1 0,0 1,12.1,12.1v8.8a12.1,12.1 0,0 1,-12.1,12.1h-19.8a12.1,12.1 0,0 1,-12.1,-12.1v-8.8a12.1,12.1 0,0 1,12.1,-12.1z"
+                  d="M17 11h30v10.5H37.8v21H47V53H17V42.5h9.2v-21H17V11Z"
+                  fill="var(--brand-red)"
                 />
-                <g transform="translate(40.2, 40.2) scale(1.15)">
-                  <path
-                    fill="#FFFFFF"
-                    d="M6.5,6A2,2 0,0 1,8.5 8V16A2,2 0,0 1,6.5 18A2,2 0,0 1,4.5 16V8A2,2 0,0 1,6.5 6ZM12.6,6.55L19.1,10.75C20.0,11.33 20.0,12.67 19.1,13.25L12.6,17.45C11.6,18.09 10.3,17.37 10.3,16.2V7.8C10.3,6.63 11.6,5.91 12.6,6.55Z"
-                  />
-                </g>
               </svg>
-              <span class="text-base font-extrabold text-white">ITube</span>
-            </div>
-            <p class="text-sm text-[#B3B3B3]">{copy.footer.summary}</p>
-            <p class="text-xs text-[#9A9A9A]">{copy.footer.builtWith}</p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-            <a
-              href={REPO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="tap-target inline-flex items-center rounded-md border border-[#2E2E2E] bg-[#141414] px-3.5 text-sm font-medium text-[#B3B3B3] hover:border-[#4A4A4A] hover:text-white"
-            >
-              {copy.footer.sourceCode}
+              <span class="font-display text-lg font-bold tracking-[0.04em]">ITUBE</span>
             </a>
-            <a
-              href={`${REPO_URL}/blob/main/LICENSE`}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="tap-target inline-flex items-center rounded-md border border-[#2E2E2E] bg-[#141414] px-3.5 text-sm font-medium text-[#B3B3B3] hover:border-[#4A4A4A] hover:text-white"
-            >
-              {copy.footer.license}
-            </a>
+            <p class="mt-4 max-w-xs text-sm leading-relaxed text-muted">{copy.footer.summary}</p>
+            <p class="mt-3 max-w-xs text-xs leading-relaxed text-faint">{copy.footer.disclaimer}</p>
             <a
               href="https://instagram.com/ilhammsptra_"
               target="_blank"
               rel="noopener noreferrer"
-              class="tap-target inline-flex items-center rounded-md border border-[#2E2E2E] bg-[#141414] px-3.5 text-sm font-medium text-[#B3B3B3] hover:border-[#4A4A4A] hover:text-white"
+              class="hud-label mt-6 inline-block text-faint transition-colors hover:text-ink"
             >
-              {copy.footer.developer}
+              {copy.footer.emailOrHandle}
             </a>
           </div>
+
+          <nav aria-label={copy.footer.colApp} class="bg-bg p-6 md:p-8">
+            <p class="hud-label text-faint">{copy.footer.colApp}</p>
+            <ul class="mt-4 flex flex-col gap-2.5 text-sm">
+              <li><a href={homePrefix} class="text-muted transition-colors hover:text-ink">{copy.nav.home}</a></li>
+              <li><a href={`${homePrefix}#overview`} class="text-muted transition-colors hover:text-ink">{copy.nav.overview}</a></li>
+              <li><a href={`${homePrefix}#screens`} class="text-muted transition-colors hover:text-ink">{copy.nav.screens}</a></li>
+              <li><a href={`${homePrefix}#principles`} class="text-muted transition-colors hover:text-ink">{copy.nav.principles}</a></li>
+              <li><a href={`${homePrefix}#install`} class="text-muted transition-colors hover:text-ink">{copy.nav.install}</a></li>
+              <li><a href={`${homePrefix}#faq`} class="text-muted transition-colors hover:text-ink">{copy.nav.faq}</a></li>
+            </ul>
+          </nav>
+
+          <nav aria-label={copy.footer.colReleases} class="bg-bg p-6 md:p-8">
+            <p class="hud-label text-faint">{copy.footer.colReleases}</p>
+            <ul class="mt-4 flex flex-col gap-2.5 text-sm">
+              <li>
+                <a href={DIRECT_LATEST_APK_URL} download="ITube.apk" class="text-muted transition-colors hover:text-ink">
+                  {copy.nav.downloadCta}
+                </a>
+              </li>
+              <li><a href={changelogPath} class="text-muted transition-colors hover:text-ink">{copy.nav.changelog}</a></li>
+              <li>
+                <a href={`${REPO_URL}/releases`} target="_blank" rel="noopener noreferrer" class="text-muted transition-colors hover:text-ink">
+                  GitHub Releases
+                </a>
+              </li>
+              <li>
+                <a href={`${REPO_URL}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer" class="text-muted transition-colors hover:text-ink">
+                  {copy.footer.license}
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <nav aria-label={copy.footer.colCommunity} class="bg-bg p-6 md:p-8">
+            <p class="hud-label text-faint">{copy.footer.colCommunity}</p>
+            <ul class="mt-4 flex flex-col gap-2.5 text-sm">
+              <li>
+                <a href={REPO_URL} target="_blank" rel="noopener noreferrer" class="text-muted transition-colors hover:text-ink">
+                  {copy.footer.sourceCode}
+                </a>
+              </li>
+              <li>
+                <a href={`${REPO_URL}/issues`} target="_blank" rel="noopener noreferrer" class="text-muted transition-colors hover:text-ink">
+                  {copy.footer.reportIssue}
+                </a>
+              </li>
+              <li>
+                <a href="https://instagram.com/ilhammsptra_" target="_blank" rel="noopener noreferrer" class="text-muted transition-colors hover:text-ink">
+                  Instagram (@ilhammsptra_)
+                </a>
+              </li>
+              <li>
+                <a href={altLocaleHref} class="text-muted transition-colors hover:text-ink">
+                  {locale === 'id' ? 'English Version (EN)' : 'Bahasa Indonesia (ID)'}
+                </a>
+              </li>
+            </ul>
+          </nav>
         </div>
 
-        <p class="mt-8 border-t border-[#1F1F1F] pt-6 text-xs text-[#9A9A9A]">
-          {copy.footer.disclaimer}
-        </p>
+        <div class="flex flex-col gap-2 border-t border-line px-6 py-4 md:flex-row md:items-center md:justify-between md:px-10">
+          <p class="hud-label text-faint">© 2026 ITube · Ilham Saputra</p>
+          <p class="hud-label text-faint">{copy.footer.copyrightRight}</p>
+        </div>
       </div>
     </footer>
 
-    <script is:inline>
-      (() => {
-        const toggle = document.getElementById('mobile-menu-toggle');
-        const drawer = document.getElementById('mobile-nav-drawer');
-        const label = document.getElementById('mobile-menu-label');
-        if (!toggle || !drawer || !label) return;
+    <!-- Precision right-edge scroll ruler (exact ArtCraft signature chrome on desktop xl) -->
+    <div
+      id="scroll-ruler"
+      aria-hidden="true"
+      class="fixed inset-y-0 right-0 z-40 hidden w-12 select-none xl:block"
+      style="top: 48px;"
+    >
+      <div
+        class="pointer-events-none absolute inset-0"
+        style="background: linear-gradient(to left, color-mix(in srgb, var(--bg) 76%, transparent) 30%, transparent 100%);"
+      ></div>
+      <div id="ruler-track" class="relative h-full w-full cursor-ns-resize">
+        {
+          rulerTicks.map((t) => (
+            <div class="pointer-events-none absolute inset-x-0" style={`top: ${t.pct}%; height: 0;`}>
+              <span
+                class="absolute right-0 top-0 block bg-ink"
+                style={`width: ${t.major ? 18 : 8}px; height: 1px; opacity: ${t.major ? 0.6 : 0.25};`}
+              />
+              {t.major && (
+                <span
+                  class="absolute -translate-y-1/2 font-mono text-ink"
+                  style="right: 22px; top: 0; font-size: 9px; letter-spacing: 0.08em; opacity: 0.55;"
+                >
+                  {t.pct}
+                </span>
+              )}
+            </div>
+          ))
+        }
+        <div
+          id="ruler-indicator"
+          class="pointer-events-none absolute inset-x-0 top-0"
+          style="height: 0; transform: translate3d(0, 0px, 0);"
+        >
+          <span
+            class="absolute inset-x-0 top-0 block bg-accent"
+            style="height: 1px; box-shadow: 0 0 6px var(--accent);"
+          />
+          <span
+            class="absolute right-0.5 whitespace-nowrap bg-bg/90 px-0.5 font-mono text-accent-ink"
+            style="top: 4px; font-size: 9px; letter-spacing: 0.08em;"
+          >
+            <span class="ruler-digits">
+              <span class="ruler-digit-col" data-digit="0">
+                <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+              </span>
+              <span class="ruler-digit-col" data-digit="1">
+                <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+              </span>
+              <span class="ruler-digit-col" data-digit="2">
+                <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+              </span>
+            </span>
+            <span style="margin-left: 1px;">%</span>
+          </span>
+        </div>
+      </div>
+    </div>
 
-        const setOpen = (open) => {
-          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    <!-- Floating right-hand section index matching ArtCraft -->
+    {
+      sectionItems.length > 0 && (
+        <nav
+          id="section-float-nav"
+          aria-label="Sections"
+          class="fixed z-40 hidden transition-opacity duration-200 xl:block"
+          style="bottom: 32px; right: 56px; text-align: right;"
+        >
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute -inset-x-10 -inset-y-6"
+            style="background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 88%, transparent) 55%, transparent 100%);"
+          />
+          <ul class="relative flex flex-col gap-1.5">
+            {sectionItems.map((sec, idx) => (
+              <li>
+                <a
+                  href={`#${sec.id}`}
+                  data-sec-link={sec.id}
+                  data-active={idx === 0 ? 'true' : 'false'}
+                  class="sec-float-link font-display inline-block text-sm tracking-[0.02em] text-muted transition-all duration-200 hover:text-ink-strong data-[active=true]:scale-105 data-[active=true]:text-base data-[active=true]:text-ink-strong"
+                >
+                  {sec.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+
+    <script is:inline define:vars={{ menuOpenLabel: copy.nav.menuButton, menuCloseLabel: copy.nav.closeMenu }}>
+      (() => {
+        const root = document.documentElement;
+
+        // Theme toggle with smooth transition and persistence
+        const themeBtn = document.getElementById('theme-toggle-btn');
+        const moonIcon = document.getElementById('theme-icon-moon');
+        const sunIcon = document.getElementById('theme-icon-sun');
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+        const syncThemeUi = () => {
+          const isDark = root.getAttribute('data-theme') === 'dark';
+          if (moonIcon) moonIcon.classList.toggle('hidden', isDark);
+          if (sunIcon) sunIcon.classList.toggle('hidden', !isDark);
+          if (themeBtn) {
+            themeBtn.setAttribute(
+              'aria-label',
+              isDark ? themeBtn.getAttribute('data-label-light') || 'Switch to light theme' : themeBtn.getAttribute('data-label-dark') || 'Switch to dark theme'
+            );
+          }
+          if (metaTheme) metaTheme.setAttribute('content', isDark ? '#121316' : '#f2f1ee');
+        };
+        syncThemeUi();
+
+        let themeTimer = 0;
+        if (themeBtn) {
+          themeBtn.addEventListener('click', () => {
+            const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.classList.add('theme-anim');
+            window.clearTimeout(themeTimer);
+            themeTimer = window.setTimeout(() => root.classList.remove('theme-anim'), 350);
+            root.setAttribute('data-theme', next);
+            try {
+              localStorage.setItem('itube-theme', next);
+            } catch {
+              // Storage unavailable
+            }
+            syncThemeUi();
+          });
+        }
+
+        // Mobile drawer navigation
+        const menuToggle = document.getElementById('mobile-menu-toggle');
+        const menuLabel = document.getElementById('mobile-menu-label');
+        const drawer = document.getElementById('mobile-nav-drawer');
+
+        const setDrawer = (open) => {
+          if (!menuToggle || !drawer) return;
+          menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (menuLabel) menuLabel.textContent = open ? menuCloseLabel : menuOpenLabel;
           drawer.hidden = !open;
-          label.textContent = open
-            ? label.getAttribute('data-close') || 'Close'
-            : label.getAttribute('data-menu') || 'Menu';
         };
 
-        toggle.addEventListener('click', () => {
-          const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-          setOpen(!isOpen);
-        });
+        if (menuToggle && drawer) {
+          menuToggle.addEventListener('click', () => setDrawer(drawer.hidden));
+          drawer.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => setDrawer(false));
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !drawer.hidden) {
+              setDrawer(false);
+              menuToggle.focus();
+            }
+          });
+        }
 
-        drawer.querySelectorAll('a').forEach((link) => {
-          link.addEventListener('click', () => setOpen(false));
-        });
+        // Scroll choreography (lines, crosshair ticks, reveal blocks)
+        if ('IntersectionObserver' in window && root.classList.contains('js-choreo')) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-in');
+                  io.unobserve(entry.target);
+                }
+              });
+            },
+            { rootMargin: '0px 0px -8% 0px', threshold: 0.01 }
+          );
+          document.querySelectorAll('[data-choreo], [data-reveal]').forEach((el) => io.observe(el));
+        }
 
-        document.addEventListener('keydown', (event) => {
-          if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-            setOpen(false);
-            toggle.focus();
+        // Desktop right-edge precision scroll ruler & floating section index
+        const ruler = document.getElementById('scroll-ruler');
+        const rulerTrack = document.getElementById('ruler-track');
+        const rulerIndicator = document.getElementById('ruler-indicator');
+        const digitCols = rulerIndicator ? rulerIndicator.querySelectorAll('.ruler-digit-col') : [];
+        const secLinks = Array.from(document.querySelectorAll('[data-sec-link]'));
+        const secTargets = secLinks
+          .map((link) => ({
+            link,
+            el: document.getElementById(link.getAttribute('data-sec-link') || ''),
+          }))
+          .filter((item) => item.el);
+
+        const updateRulerMode = () => {
+          if (window.innerWidth >= 1280) {
+            root.setAttribute('data-ruler', 'on');
+          } else {
+            root.removeAttribute('data-ruler');
           }
+        };
+        updateRulerMode();
+
+        let rafId = 0;
+        const updateScrollHud = () => {
+          rafId = 0;
+          const scrollY = window.scrollY || window.pageYOffset || 0;
+          const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const ratio = Math.max(0, Math.min(1, scrollY / docH));
+          const pct = Math.round(ratio * 100);
+
+          if (ruler && rulerTrack && rulerIndicator && window.innerWidth >= 1280) {
+            const trackH = rulerTrack.clientHeight;
+            const y = Math.round(ratio * Math.max(0, trackH - 18));
+            rulerIndicator.style.transform = `translate3d(0, ${y}px, 0)`;
+            const str = String(pct).padStart(3, '0');
+            digitCols.forEach((col, i) => {
+              col.style.transform = `translateY(-${Number(str[i])}em)`;
+            });
+          }
+
+          if (secTargets.length > 0) {
+            let activeIndex = 0;
+            const pivot = scrollY + window.innerHeight * 0.35;
+            for (let i = 0; i < secTargets.length; i++) {
+              const top = secTargets[i].el.getBoundingClientRect().top + scrollY;
+              if (top <= pivot) activeIndex = i;
+            }
+            secTargets.forEach((item, i) => {
+              item.link.setAttribute('data-active', i === activeIndex ? 'true' : 'false');
+            });
+
+            const floatNav = document.getElementById('section-float-nav');
+            if (floatNav) {
+              const hideOverlap = window.innerWidth < 1620 && activeIndex > 0;
+              floatNav.style.opacity = hideOverlap ? '0' : '1';
+              floatNav.style.pointerEvents = hideOverlap ? 'none' : 'auto';
+            }
+          }
+        };
+
+        const scheduleHud = () => {
+          if (!rafId) rafId = window.requestAnimationFrame(updateScrollHud);
+        };
+
+        window.addEventListener('scroll', scheduleHud, { passive: true });
+        window.addEventListener('resize', () => {
+          updateRulerMode();
+          scheduleHud();
         });
+        updateScrollHud();
+
+        // Interactive click & drag scrubbing on scroll ruler
+        if (rulerTrack) {
+          let dragging = false;
+          const scrubTo = (clientY) => {
+            const rect = rulerTrack.getBoundingClientRect();
+            const r = Math.max(0, Math.min(1, (clientY - rect.top) / Math.max(1, rect.height)));
+            const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            window.scrollTo({ top: r * maxScroll, behavior: 'auto' });
+          };
+          rulerTrack.addEventListener('pointerdown', (e) => {
+            dragging = true;
+            rulerTrack.setPointerCapture?.(e.pointerId);
+            scrubTo(e.clientY);
+          });
+          rulerTrack.addEventListener('pointermove', (e) => {
+            if (dragging) scrubTo(e.clientY);
+          });
+          const endDrag = () => {
+            dragging = false;
+          };
+          rulerTrack.addEventListener('pointerup', endDrag);
+          rulerTrack.addEventListener('pointercancel', endDrag);
+        }
       })();
     </script>
   </body>
