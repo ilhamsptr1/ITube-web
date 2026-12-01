@@ -6,6 +6,7 @@ export default defineConfig({
     name: 'itube',
     compatibilityDate: '2026-12-01',
     workersDev: true,
+    domains: ['itube.ilhammsptr.web.id'],
     assets: {
       htmlHandling: 'auto-trailing-slash',
       notFoundHandling: '404-page',
