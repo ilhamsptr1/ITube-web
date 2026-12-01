@@ -1,6 +1,27 @@
 {
   "releases": [
     {
+      "version": "1.0.9",
+      "tag": "v1.0.9",
+      "title": "ITube v1.0.9",
+      "publishedAt": "2026-12-01T16:55:45Z",
+      "apkUrl": "https://github.com/ilhamsptr1/ITube/releases/download/v1.0.9/ITube.apk",
+      "sizeBytes": 18460427,
+      "sizeLabel": "17.6 MB",
+      "sha256": "453081d2b16c0ab30c53ca3609927330f6bcd89bdcd3d00bebe0c0161c3ef57c",
+      "htmlUrl": "https://github.com/ilhamsptr1/ITube/releases/tag/v1.0.9",
+      "sections": [
+        {
+          "heading": "Improved",
+          "items": [
+            "Redesigned the Library (Koleksi) screen with a calmer, media-first layout: compact left-aligned profile row, full-width 16:9 Continue Watching card with a flush 3 dp progress bar, and frameless History and Downloads thumbnail shelves.",
+            "Removed redundant KPI overview stat boxes and the duplicate Downloads banner, consolidating Downloads, Watch Later, Liked Videos, and Playlists into one aligned collections list.",
+            "Standardized 4 dp spacing rhythm, restrained font weights (400 to 600), tabular numerals (tnum) for counts and progress, and uniform monochrome row icons."
+          ]
+        }
+      ]
+    },
+    {
       "version": "1.0.8",
       "tag": "v1.0.8",
       "title": "ITube v1.0.8",
