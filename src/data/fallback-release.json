@@ -1,6 +1,25 @@
 {
   "releases": [
     {
+      "version": "1.0.11",
+      "tag": "v1.0.11",
+      "title": "ITube v1.0.11",
+      "publishedAt": "2026-12-06T18:38:56Z",
+      "apkUrl": "https://github.com/ilhamsptr1/ITube/releases/download/v1.0.11/ITube.apk",
+      "sizeBytes": 18463819,
+      "sizeLabel": "17.6 MB",
+      "sha256": "624ed1b83979b4659118bfe104007278e49c790579ac584ed605d510a1c65284",
+      "htmlUrl": "https://github.com/ilhamsptr1/ITube/releases/tag/v1.0.11",
+      "sections": [
+        {
+          "heading": "Improved",
+          "items": [
+            "Replaced the launcher icon, Android 13+ monochrome themed icon, notification status-bar icon, Android TV banner, and in-app BrandMark with the new custom \"Sliced Play\" obsidian-and-crimson geometric emblem (collinear white I spine and crimson play blade on deep #0B0B0B obsidian)."
+          ]
+        }
+      ]
+    },
+    {
       "version": "1.0.10",
       "tag": "v1.0.10",
       "title": "ITube v1.0.10",

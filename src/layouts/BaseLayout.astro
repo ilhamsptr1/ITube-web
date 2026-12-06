@@ -117,15 +117,20 @@ const rulerTicks = Array.from({ length: 101 }, (_, i) => ({
             class="tap-target flex items-center gap-2.5 border-r border-line px-4 transition-opacity hover:opacity-75 sm:px-5"
           >
             <svg
-              viewBox="0 0 64 64"
-              width="24"
-              height="24"
+              viewBox="18 18 72 72"
+              width="28"
+              height="28"
               aria-hidden="true"
-              class="h-6 w-6 shrink-0"
+              class="h-7 w-7 shrink-0"
             >
+              <rect x="18.5" y="18.5" width="71" height="71" rx="18.2" fill="#0B0B0B" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
               <path
-                d="M17 11h30v10.5H37.8v21H47V53H17V42.5h9.2v-21H17V11Z"
-                fill="var(--brand-red)"
+                fill="#FFFFFF"
+                d="M35.5,33.8 Q35.5,31.0 38.0,32.34 L45.0,36.08 Q47.0,37.15 47.0,39.4 L47.0,68.6 Q47.0,70.85 45.0,71.92 L38.0,75.66 Q35.5,77.0 35.5,74.2 Z"
+              />
+              <path
+                fill="#E50914"
+                d="M51.5,42.0 Q51.5,39.56 53.65,40.71 L76.35,52.85 Q78.5,54.0 76.35,55.15 L53.65,67.29 Q51.5,68.44 51.5,66.0 Z"
               />
             </svg>
             <span class="font-display text-sm font-bold tracking-[0.06em] text-ink-strong sm:hidden">
@@ -273,10 +278,15 @@ const rulerTicks = Array.from({ length: 101 }, (_, i) => ({
         <div class="grid gap-px bg-line md:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr]">
           <div class="bg-bg p-6 md:col-span-3 md:p-10 lg:col-span-1">
             <a href={homePrefix} class="inline-flex items-center gap-2.5 text-ink-strong">
-              <svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" class="h-7 w-7 shrink-0">
+              <svg viewBox="18 18 72 72" width="28" height="28" aria-hidden="true" class="h-7 w-7 shrink-0">
+                <rect x="18.5" y="18.5" width="71" height="71" rx="18.2" fill="#0B0B0B" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
                 <path
-                  d="M17 11h30v10.5H37.8v21H47V53H17V42.5h9.2v-21H17V11Z"
-                  fill="var(--brand-red)"
+                  fill="#FFFFFF"
+                  d="M35.5,33.8 Q35.5,31.0 38.0,32.34 L45.0,36.08 Q47.0,37.15 47.0,39.4 L47.0,68.6 Q47.0,70.85 45.0,71.92 L38.0,75.66 Q35.5,77.0 35.5,74.2 Z"
+                />
+                <path
+                  fill="#E50914"
+                  d="M51.5,42.0 Q51.5,39.56 53.65,40.71 L76.35,52.85 Q78.5,54.0 76.35,55.15 L53.65,67.29 Q51.5,68.44 51.5,66.0 Z"
                 />
               </svg>
               <span class="font-display text-lg font-bold tracking-[0.04em]">ITUBE</span>
