@@ -1,6 +1,29 @@
 {
   "releases": [
     {
+      "version": "1.0.10",
+      "tag": "v1.0.10",
+      "title": "ITube v1.0.10",
+      "publishedAt": "2026-12-06T07:42:46Z",
+      "apkUrl": "https://github.com/ilhamsptr1/ITube/releases/download/v1.0.10/ITube.apk",
+      "sizeBytes": 18466543,
+      "sizeLabel": "17.6 MB",
+      "sha256": "04ef3dcfea47938d209dc16fe1b33ce195eb91dcbc03ead9783e6c921a48af9d",
+      "htmlUrl": "https://github.com/ilhamsptr1/ITube/releases/tag/v1.0.10",
+      "sections": [
+        {
+          "heading": "Improved",
+          "items": [
+            "Compacted portrait player primary actions into a single 42 dp row featuring Download, 1-tap Audio Only, and 1-tap Picture-in-Picture (removing the redundant stacked Pause button), tightened audio track labels, and widened horizontal scroll fades.",
+            "Refined Home layout: adjusted Featured Billboard aspect ratio to 1.32 so 16:9 thumbnails fill cleanly without top letterboxing, anchored Top-10 rank numerals in the thumbnail left gutter so they never collide with titles, replaced the misleading Continue Watching info button with watch progress and options menu, and replaced the duplicate Home Search icon with a 1-tap Downloads shortcut.",
+            "Made signed-out sign-in banners dismissible across Home, Subscriptions, and Library with persistent local state.",
+            "Added a 1-tap Subscribe / Subscribed pill button directly on Channel search results (for both local signed-out and signed-in YouTube accounts) and localized Search topic suggestions for Indonesian.",
+            "Improved docked bottom navigation opacity (0.985) and active indicator visibility, unified all avatars to circular shape app-wide, widened filter chip edge-fade hints, and replaced loading spinners in Player related videos and Library history with reduced-motion-aware shimmer skeletons."
+          ]
+        }
+      ]
+    },
+    {
       "version": "1.0.9",
       "tag": "v1.0.9",
       "title": "ITube v1.0.9",
