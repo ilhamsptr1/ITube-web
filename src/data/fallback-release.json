@@ -1,6 +1,28 @@
 {
   "releases": [
     {
+      "version": "1.0.12",
+      "tag": "v1.0.12",
+      "title": "ITube v1.0.12",
+      "publishedAt": "2026-12-11T08:26:50Z",
+      "apkUrl": "https://github.com/ilhamsptr1/ITube/releases/download/v1.0.12/ITube.apk",
+      "sizeBytes": 18516950,
+      "sizeLabel": "17.7 MB",
+      "sha256": "a8d4b0362387211f62f0aad9bf393596753c9fa7291c5d7fce8c6cdf7b0ed8ea",
+      "htmlUrl": "https://github.com/ilhamsptr1/ITube/releases/tag/v1.0.12",
+      "sections": [
+        {
+          "heading": "Fixed",
+          "items": [
+            "Fixed Google Sign-In being blocked in Android WebView by overriding Client Hints metadata (Sec-CH-UA via androidx.webkit UserAgentMetadata) and stripping X-Requested-With, replacing the generic ; wv string hack that modern Google auth detects and rejects.",
+            "Fixed an async CookieManager.removeAllCookies(null) race condition that could wipe Google login cookies mid-flow, added WebChromeClient popup and window.open support, safe intent:// fallback handling, loading progress bar, and WebView Back navigation.",
+            "Fixed sign-in session detection and verification for both legacy SAPISID and __Secure-3PAPISID / SID cookies across www.youtube.com and m.youtube.com, preserved YouTube Brand Accounts (DELEGATED_SESSION_ID via X-Goog-PageId and SESSION_INDEX via X-Goog-AuthUser), avoided premature capture on channel switcher pages, and prevented saving unverified sessions when YouTube rejects cookies.",
+            "Added 1-tap Desktop compatibility mode toggle and a Browser Cookie Import sheet (supporting raw Cookie: headers, Netscape cookies.txt, and JSON cookies) directly inside the Sign-In screen as reliable fallbacks for strict Google accounts."
+          ]
+        }
+      ]
+    },
+    {
       "version": "1.0.11",
       "tag": "v1.0.11",
       "title": "ITube v1.0.11",
